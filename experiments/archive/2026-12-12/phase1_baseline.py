@@ -4,7 +4,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.retrieval.hybrid_retriever import HybridRetriever
 
-benchmark = json.loads(Path("FTR_RAG_100_Benchmark_Questions.json").read_text(encoding="utf-8-sig"))
+benchmark = json.loads(Path("data/benchmarks/archive/2026-12-12/FTR_RAG_100_Benchmark_Questions_legacy.json").read_text(encoding="utf-8-sig"))
 questions = benchmark.get("questions", benchmark) if isinstance(benchmark, dict) else benchmark
 selected = questions[:3]
 retriever = HybridRetriever()
@@ -20,5 +20,5 @@ for question in selected:
     print(question.get("id"), "rrf", rows[-1]["rrf_top10"])
 out = Path(__file__).resolve().parents[1] / "tests" / "baselines" / "phase1_top10_baseline.json"
 out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(json.dumps({"source": "FTR_RAG_100_Benchmark_Questions.json", "questions": rows}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+out.write_text(json.dumps({"source": "data/benchmarks/archive/2026-12-12/FTR_RAG_100_Benchmark_Questions_legacy.json", "questions": rows}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print("Saved", out)

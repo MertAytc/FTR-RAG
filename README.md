@@ -4,7 +4,7 @@ A retrieval-augmented system for answering physiotherapy questions from clinical
 
 ## Start here
 
-- [`data/benchmarks/expert_150_20261211/`](data/benchmarks/expert_150_20261211/) — current English benchmark, frozen split files, source workbook, Turkish questions for later Turkish-query experiments, and the prior 50-question archive.
+- [`data/benchmarks/expert_150_20261211/`](data/benchmarks/expert_150_20261211/) — current English benchmark, frozen split files, source workbook, Turkish questions for later Turkish-query experiments, and the prior 50-question archive and dated legacy 100-question benchmark.
 - [`data/processed/chunks/`](data/processed/chunks/) — guideline chunks and table context used by the current pipeline.
 - [`notebooks/`](notebooks/) — Colab workflows and experiment notebooks.
 - [`src/`](src/) — ingestion, chunking, retrieval, generation, and evaluation code.

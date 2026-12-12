@@ -1,5 +1,5 @@
 {
-  "source": "FTR_RAG_100_Benchmark_Questions.json",
+  "source": "data/benchmarks/archive/2026-12-12/FTR_RAG_100_Benchmark_Questions_legacy.json",
   "questions": [
     {
       "question_id": "FTR-001",

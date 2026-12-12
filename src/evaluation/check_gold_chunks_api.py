@@ -198,7 +198,7 @@ def append_jsonl(path: Path, row: dict[str, Any]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--benchmark", type=Path, default=Path("FTR_RAG_100_Benchmark_Questions.json"))
+    parser.add_argument("--benchmark", type=Path, default=Path("data/benchmarks/archive/2026-12-12/FTR_RAG_100_Benchmark_Questions_legacy.json"))
     parser.add_argument("--chunks-dir", type=Path, default=Path("data/processed/chunks"))
     parser.add_argument("--output", type=Path, default=Path("data/processed/gold_chunk_api_review.jsonl"))
     parser.add_argument("--model", default=DEFAULT_MODEL)
@@ -316,3 +316,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
