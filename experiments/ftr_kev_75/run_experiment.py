@@ -49,7 +49,10 @@ def sha256_file(path: Path) -> str:
 
 def corpus_inventory(repo_root: Path, rel_path: str) -> tuple[list[dict[str, Any]], str, set[str], int, int]:
     directory = repo_root / rel_path
-    files = sorted(p for p in directory.glob("*.json") if p.name != "_quality_report.json")
+    files = sorted(
+        (p for p in directory.glob("*.json") if p.name != "_quality_report.json"),
+        key=lambda p: (p.name.casefold(), p.name),
+    )
     combined = hashlib.sha256()
     inventory: list[dict[str, Any]] = []
     ids: set[str] = set()
