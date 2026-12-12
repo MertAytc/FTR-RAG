@@ -8,6 +8,7 @@ Updated: 2026-12-12 (Europe/Istanbul)
 - Graphify graph exists and was reused. `graphify explain src/retrieval/bm25_retriever.py::BM25Retriever` succeeded. Package 0.9.120 is older than skill 0.9.129; graph may omit newer untracked files.
 
 ## Completed
+- v9 artifacts committed and pushed to `origin/last_version_main`: `9af9bfe2e9039717aa10f3e437f8ff9a9034c7a7`; remote verification matched this commit.
 - User authorized assistant-assisted crosswalk completion; independent expert adjudication is not claimed or required for this assistant-generated artifact.
 - Inspected FTR-001–075 component rows and directly mapped only components supported by inspected canonical chunks. Required evidence counts: 6 STRICT_GOLD, 1 ACCEPTABLE, 0 PARTIAL, 0 REJECTED, 133 UNRESOLVED.
 - FTR-009 is fully mapped and answerable; two strict components, one chunk, p.4 Motor skills. It is the sole recall-eligible question (n=1).
