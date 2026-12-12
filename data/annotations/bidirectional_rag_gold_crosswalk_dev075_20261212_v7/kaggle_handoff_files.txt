@@ -1,0 +1,9 @@
+# Kaggle handoff for FTR-001–FTR-075 (not cleared for upload)
+
+- `data/benchmarks/expert_150_20261211/splits/development_001_075.json` (75 questions only)
+- `data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261212_v7/question_component_crosswalk.jsonl` (currently unresolved; not a usable gold set)
+- `data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261212_v7/chunk_classification.jsonl` (passage candidates only)
+- `data/processed/chunks_context_tables_v1_workbook_metadata/` (13,895 canonical chunks; do not upload pending rights clearance)
+- `configs/bidirectional_rag_dev075_kaggle.json` and `notebooks/kaggle_bidirectional_rag_dev075.ipynb` (preflight-only; not an experiment runner)
+
+Upload gate: written permission or a rights-cleared corpus, resolved expert component review, exact matching Dense index, frozen Kaggle runtime, reviewed A–F runner, and approved within-development memory/evaluation separation. No upload has occurred.

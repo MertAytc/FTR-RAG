@@ -1,0 +1,76 @@
+﻿question_id,split,answerability_reference,answerability_group,required_evidence_component_count,strict_passage_candidate_count,strict_passage_candidate_chunk_ids,all_required_components_mapped,primary_retrieval_metric_eligible,excluded_reason
+FTR-001,development,Cevaplanabilir,answerable_reference,3,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-002,development,Cevaplanabilir,answerable_reference,3,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-003,development,Cevaplanabilir,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-004,development,Cevaplanabilir,answerable_reference,2,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-005,development,Cevaplanabilir,answerable_reference,2,2,4b85d77ca0ea253aa736c0a8;89a6f60fd2a0ef444093f3be,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-006,development,Cevaplanabilir,answerable_reference,2,2,4579939742a6b70b484ed644;bbc8c9f17398c1ca414e357c,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-007,development,Cevaplanabilir,answerable_reference,2,2,3b6f1fc0c407c76ea668b45d;c70f1d277970b8a1b552013c,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-008,development,Cevaplanabilir,answerable_reference,1,1,4686629b6ceaf028ff13d3d2,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-009,development,Cevaplanabilir,answerable_reference,2,1,61d9683f478b91e26d738c7e,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-010,development,Cevaplanabilir,answerable_reference,2,1,50ae744c426feff91dcc597c,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-011,development,Cevaplanabilir,answerable_reference,1,2,b13fb2c11b6cf7c70cef9fe1;b91e143bcc8c39ba079ceb6a,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-012,development,Cevaplanabilir,answerable_reference,2,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-013,development,Cevaplanabilir,answerable_reference,3,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-014,development,Cevaplanabilir,answerable_reference,2,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-015,development,Cevaplanabilir,answerable_reference,3,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-016,development,Cevaplanabilir,answerable_reference,3,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-017,development,Cevaplanabilir,answerable_reference,2,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-018,development,Cevaplanabilir,answerable_reference,3,1,c8640f1a5312f3f416e2c84a,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-019,development,Cevaplanabilir,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-020,development,Cevaplanabilir,answerable_reference,2,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-021,development,Cevaplanabilir,answerable_reference,2,1,e5ee7bada04946dd2c5dd8e7,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-022,development,Cevaplanabilir,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-023,development,Cevaplanabilir,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-024,development,Cevaplanabilir,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-025,development,Cevaplanabilir,answerable_reference,1,1,e22a53c12994485e1cd6afc5,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-026,development,Cevaplanabilir,answerable_reference,1,1,1eebcf2e75b036f575694e21,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-027,development,Cevaplanabilir,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-028,development,Cevaplanabilir,answerable_reference,3,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-029,development,Cevaplanabilir,answerable_reference,3,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-030,development,Cevaplanabilir,answerable_reference,4,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-031,development,Cevaplanabilir,answerable_reference,2,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-032,development,Cevaplanabilir,answerable_reference,4,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-033,development,Cevaplanabilir,answerable_reference,2,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-034,development,Cevaplanabilir,answerable_reference,2,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-035,development,Cevaplanabilir,answerable_reference,2,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-036,development,Cevaplanabilir,answerable_reference,2,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-037,development,Cevaplanabilir,answerable_reference,5,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-038,development,Cevaplanabilir,answerable_reference,3,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-039,development,Ek bağlam gerekli,needs_additional_context,3,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-040,development,Ek bağlam gerekli,needs_additional_context,3,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-041,development,Ek bağlam gerekli,needs_additional_context,2,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-042,development,Ek bağlam gerekli,needs_additional_context,5,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-043,development,Ek bağlam gerekli,needs_additional_context,3,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-044,development,Korpus dışında,abstain_out_of_corpus,2,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-045,development,Korpus dışında,abstain_out_of_corpus,2,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-046,development,Korpus dışında,abstain_out_of_corpus,3,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-047,development,Korpus dışında,abstain_out_of_corpus,2,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-048,development,Korpus dışında,abstain_out_of_corpus,2,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-049,development,Cevaplanabilir,answerable_reference,2,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-050,development,Cevaplanabilir,answerable_reference,2,1,1eebcf2e75b036f575694e21,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-051,development,Answerable,answerable_reference,2,2,a84d6a62b008f8a17640eb66;eb6878985ad6441f1b12d471,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-052,development,Answerable,answerable_reference,1,2,3aaab27096036687657c7d69;3d0f8bd18f365ef323aa4fdd,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-053,development,Answerable,answerable_reference,1,2,9c2bea72a4421e9a97f8c983;9e853b11bd1d3ba8ecc49f31,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-054,development,Answerable,answerable_reference,1,2,1ad2c474fe69a13673e166c3;b3bd763a08a835304ef037a4,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-055,development,Answerable,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-056,development,Answerable,answerable_reference,1,2,3d960c4545089caa8d7aa66e;d007f4a41d52a9e4d64b5fcd,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-057,development,Answerable,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-058,development,Answerable,answerable_reference,1,1,0bf937b7248dc13e37ba05ea,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-059,development,Answerable,answerable_reference,2,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-060,development,Answerable,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-061,development,Answerable,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-062,development,Answerable,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-063,development,Answerable,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-064,development,Answerable,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-065,development,Answerable,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-066,development,Answerable,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-067,development,Answerable,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-068,development,Answerable,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-069,development,Answerable,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-070,development,Answerable,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-071,development,Answerable,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-072,development,Answerable,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-073,development,Answerable,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-074,development,Answerable,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
+FTR-075,development,Answerable,answerable_reference,1,0,,False,False,No verified component-to-chunk links; all required evidence components remain unresolved.
