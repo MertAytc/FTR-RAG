@@ -294,7 +294,8 @@ def create_retriever(config: dict[str, Any], work_dir: Path):
         "title_repeat": retriever.bm25.title_repeat,
         "reference_penalty": retriever.bm25.reference_penalty,
     }
-    expected = {k: bm25_cfg[k] for k in observed}
+    expected = {k: bm25_cfg[k] for k in observed if k != "reference_penalty"}
+    expected["reference_penalty"] = cfg["reference_penalty"]
     if observed != expected:
         raise RuntimeError(f"BM25 settings differ from the frozen experiment config: {observed}")
     if getattr(retriever.bm25, "metadata_mode", None) is not None:
