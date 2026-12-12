@@ -1,0 +1,81 @@
+{
+  "release": "assistant_assisted_dev075_crosswalk_v9",
+  "created_local": "2026-12-12 Europe/Istanbul",
+  "scope": "development FTR-001–FTR-075 only; no validation/test used",
+  "method": "Direct component-to-canonical-chunk inspection. Candidate v3 tags are leads only. No cross-component/chunk aggregation. Assistant-assisted review, not independent expert adjudication.",
+  "counts": {
+    "required_evidence_components": 140,
+    "STRICT_GOLD": 6,
+    "ACCEPTABLE": 1,
+    "PARTIAL": 0,
+    "REJECTED": 0,
+    "UNRESOLVED": 133,
+    "fully_mapped_questions": 2,
+    "retrieval_eligible_questions": 1
+  },
+  "inputs_sha256": {
+    "data/benchmarks/expert_150_20261211/splits/development_001_075.json": "07aa83676e236d5cccb6f61d615e7f8c770c3bb0967c3bef034101847e3a9e72",
+    "data\\annotations\\bidirectional_rag_gold_crosswalk_dev075_20261212_v8\\question_component_crosswalk.jsonl": "f514d820f5a342274bcc39c2bddb66988c6f8c071496c9797370f36dfde1ae3f",
+    "data\\annotations\\bidirectional_rag_gold_crosswalk_dev075_20261212_v8\\question_crosswalk.jsonl": "4a0650740bc876b05bcde9fd0b67ceeee259b3cc5a531e36f137f6fca8325ffd",
+    "data\\annotations\\bidirectional_rag_gold_crosswalk_dev075_20261212_v8\\chunk_classification.jsonl": "af77e08b4eaa86306a58355016f72cefc0c2c2a67c082edcb86fda9a3df0ae8d",
+    "data/processed/chunks_context_tables_v1_workbook_metadata/2025 ISCOS,spinal cord injuries.chunks.json": "d0c2139e4e5d00045ea928968eaaa3f34975036da2d2f0dbe7ad72be74eadfe8",
+    "data/processed/chunks_context_tables_v1_workbook_metadata/2025  Improve Function in  Lung Cancer.chunks.json": "7f5a9b951307d31a52250c705daddd9774949882b6863d9081a6c044d591169d"
+  },
+  "cloud_run": {
+    "run": false,
+    "run_id": null,
+    "runtime_metadata_mode_all_asserted": false,
+    "reason": "Full-corpus source rights are unresolved and matching Dense index is absent; uploading only two sources changes the frozen corpus."
+  },
+  "rights": "CC BY 4.0 confirmed only for the two mapped sources; not the full corpus. See rights_audit.md.",
+  "outputs": {
+    "colab_access_log.md": {
+      "sha256": "19face5cc2eaa882389cf30c9972dcd3ae369c0ed2fb2fc54fe97a2cc0f9fe60",
+      "bytes": 1208
+    },
+    "pilot_question_eligibility.csv": {
+      "sha256": "f64060df6dcecdc606fbde9849876325e4c6969475acbd0af6b4130d40f71dd0",
+      "bytes": 5744
+    },
+    "pilot_question_eligibility.jsonl": {
+      "sha256": "e1ae78c367fcaeac3917a07adb3a0f1c4dbd43143aec5b2a152cb3d662cffc24",
+      "bytes": 18727
+    },
+    "progress.md": {
+      "sha256": "f0a1a4856713d281010eacce4da8ee466dcfa9a2893d7e1040ddd219b6d3dc2f",
+      "bytes": 2466
+    },
+    "question_component_crosswalk.csv": {
+      "sha256": "4735b23b692a8c0612833da4e196ac84f3d39112c2c3b1f8806a016d9aaac47a",
+      "bytes": 316530
+    },
+    "question_component_crosswalk.jsonl": {
+      "sha256": "b339cbe9cdb54a808be4dc1f513c7b147aec9a868e3458027b2975061aa31bcf",
+      "bytes": 450648
+    },
+    "question_crosswalk.csv": {
+      "sha256": "81beb12a20514e3c3d2720ff3d018adc8d548382a63f45aa68fd7f7e61f6d7ab",
+      "bytes": 109855
+    },
+    "question_crosswalk.jsonl": {
+      "sha256": "935abc2d195a1818bcdd29baf7ebac0d1e8d74b1dbaed1e499c49b7068c6b2e5",
+      "bytes": 161150
+    },
+    "reviewed_candidate_chunk_crosswalk.csv": {
+      "sha256": "da3d060d88012da83d4c63d137b770c9ba867e6dcc7d4f8a34411c5a52148ef8",
+      "bytes": 36327
+    },
+    "reviewed_candidate_chunk_crosswalk.jsonl": {
+      "sha256": "a5c013250d5017200a421fd6fd75a29235391f97c37c6abd59327a33f4301a3d",
+      "bytes": 52810
+    },
+    "rights_audit.md": {
+      "sha256": "cdac7a864e94106863348d68ef5c597b61b0082bf042974b5366e35a4a8672a2",
+      "bytes": 1717
+    },
+    "summary.md": {
+      "sha256": "87b3b55b354983eeb56017de3490191db0815909fc90014deff046bb63aff847",
+      "bytes": 2061
+    }
+  }
+}
