@@ -53,6 +53,7 @@
     "clinical_use": false
   },
   "sharing_and_execution_gates": {
+    "gate_scope": "Kaggle A-F pilot only; the separate Google Colab Kev pilot authorization is recorded in configs/ftr_kev_75_colab.json",
     "guideline_redistribution_permission_confirmed": false,
     "two_expert_gold_adjudication_complete": false,
     "matching_dense_index_available": false,

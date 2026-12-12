@@ -1,0 +1,61 @@
+{
+  "protocol_version": "ftr-kev-75-colab-0.1",
+  "experiment": "Kev E3 reranking pilot",
+  "repository": {
+    "url": "https://github.com/MertAytc/FTR-RAG.git",
+    "branch": "last_version_main",
+    "commit": "cee448f4a3dc67fec4724b7dbafe250afc74c92e"
+  },
+  "pilot_scope": {
+    "split_name": "development",
+    "split_file": "data/benchmarks/expert_150_20261211/splits/development_001_075.json",
+    "question_id_prefix": "FTR",
+    "question_id_range": [1, 75],
+    "question_count": 75
+  },
+  "runtime": {
+    "provider": "Google Colab",
+    "hosted_runtime_authorized": true,
+    "local_runtime_required": false
+  },
+  "authorization": {
+    "project_owner_authorized_colab_processing": true,
+    "recorded_on": "2026-12-12",
+    "basis": "Explicit project-owner authorization in the Codex conversation",
+    "scope": "Process repository benchmark questions and guideline-derived passages in Google-hosted Colab for this FTR-001–FTR-075 Kev reranking pilot",
+    "independent_third_party_rights_review_completed": false,
+    "authorizes_kaggle": false,
+    "authorizes_public_redistribution": false,
+    "authorizes_other_experiments": false
+  },
+  "method": {
+    "baseline": "FTR-RAG Dense+BM25 weighted RRF Top-20",
+    "treatment": "Kev scores the same Top-20 candidates with R/E/S/U; local code computes weighted E3 and reranks",
+    "rerank_weights": {
+      "R_relevance": 0.25,
+      "E_evidence_support": 0.4,
+      "S_specificity": 0.2,
+      "U_evidence_sufficiency": 0.15
+    },
+    "rrf": {
+      "dense_top_n": 40,
+      "bm25_top_n": 40,
+      "k": 60,
+      "dense_weight": 1.0,
+      "bm25_weight": 0.85
+    }
+  },
+  "evaluation_constraints": {
+    "crosswalk_file": "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261212_v9/manifest.json",
+    "crosswalk_is_independent_expert_adjudication": false,
+    "retrieval_metric_eligible_questions_reported_from_manifest_only": true,
+    "no_gold_inference_for_unresolved_candidates": true,
+    "no_clinical_generalization": true
+  },
+  "execution": {
+    "experiment_implementation_reviewed": false,
+    "model_runtime_and_versions_frozen": false,
+    "matching_dense_index_available": false,
+    "experiment_execution_enabled": false
+  }
+}

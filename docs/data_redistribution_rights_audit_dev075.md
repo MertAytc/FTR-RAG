@@ -1,10 +1,16 @@
 # Data redistribution rights audit for the development pilot
 
-Checked: 2026-12-12. This is a source-by-source evidence log, not a legal opinion or permission grant. No guideline PDF or chunk text was uploaded as part of this audit.
+Checked: 2026-12-12. This is a source-by-source evidence log, not a legal opinion or third-party permission grant. No guideline PDF or chunk text was uploaded as part of this audit.
+
+## Project-owner authorization update
+
+On 2026-12-12, the project owner explicitly authorized use of the repository's FTR-001–FTR-075 benchmark and guideline-derived passages in a Google-hosted Colab runtime for the Kev reranking pilot. Record this as project-owner authorization for this scoped experiment. The Colab owner-consent gate is therefore resolved; the pilot does not need to stop solely because this audit did not verify third-party licenses.
+
+This authorization is not represented as a third-party license, a legal opinion, or permission to publicly redistribute the source material. It is scoped to processing the repository materials in Google Colab for the FTR-001–FTR-075 Kev pilot. It does not authorize uploading the data to Kaggle or another service, publishing the passages, or reusing them for a different purpose. Existing data-quality, gold-adjudication, model/runtime, and implementation gates remain separate.
 
 ## Sources represented among literal strict candidates
 
-| Source family in the development crosswalk | Public rights evidence found | Pilot upload decision |
+| Source family in the development crosswalk | Public rights evidence found | Source-level finding before project-owner authorization |
 |---|---|---|
 | APTA / APTA-Geriatrics CPGs | APTA states its published content is copyright protected and requires prior written approval unless otherwise noted. | Do not upload the affected chunks or reference passages without a written grant covering this use. |
 | IWGDF 2023 | The organization says the guidelines can be freely downloaded and separately states copyright applies when using them. No redistribution license was found on the cited page. | Free download is not treated as permission to upload or redistribute extracted chunks. Hold. |
@@ -27,6 +33,10 @@ The 18 questions with at least one exact-passage chunk match span the source fam
 - Springer article describing the SCI guideline: https://www.nature.com/articles/s41393-025-01088-8
 - European Stroke Organisation motor-rehabilitation guideline, © ESO 2025: https://journals.sagepub.com/doi/10.1177/23969873251338142
 
-## Decision and needed evidence
+## Current handling decision
 
-No safe alternative within the current corpus was confirmed. Uploading only a small source subset would change the frozen 13,895-chunk corpus and would still leave unresolved questions/components; it cannot be represented as the planned full-corpus pilot. The user/project owner must provide or obtain written permission that covers uploading the derived chunk text, annotations, and relevant benchmark reference passages to a private Kaggle dataset for this research, or provide a specific permission-cleared corpus snapshot and its license/rights documentation. Until then, no corpus or question/reference text is sent to Kaggle.
+- For the FTR-001–FTR-075 Kev pilot in Google-hosted Colab, project-owner authorization is recorded above and the owner-consent upload gate is removed.
+- The source-by-source findings above remain an audit trail; they are not third-party license verification.
+- Kaggle remains outside the authorization scope. Do not upload the corpus, chunk text, annotations, or benchmark references to Kaggle under this Colab-specific authorization.
+- Public redistribution and use outside the scoped pilot are not authorized by this record.
+- The current 13,895-chunk corpus snapshot must remain intact for this experiment. Do not substitute a smaller source subset and describe it as the same corpus.

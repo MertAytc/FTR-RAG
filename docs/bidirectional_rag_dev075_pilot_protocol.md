@@ -1,6 +1,8 @@
 # FTR-RAG development pilot protocol: FTR-001–FTR-075
 
-Status: prepared, execution blocked. Scope is restricted to the 75 rows in `development_001_075.json`. This is a development/pilot sample, not independent validation or test evidence.
+Status: prepared, execution blocked by the remaining technical and evaluation gates below. Scope is restricted to the 75 rows in `development_001_075.json`. This is a development/pilot sample, not independent validation or test evidence.
+
+The project owner authorized Google-hosted Colab processing for the separate FTR-001–FTR-075 Kev reranking pilot on 2026-12-12. That authorization resolves the project-owner consent gate for that scoped Colab experiment; it does not authorize Kaggle upload or public redistribution. The current A–F Kaggle pilot below remains subject to its own sharing and execution gates. See `docs/data_redistribution_rights_audit_dev075.md` for the recorded scope.
 
 ## Pilot scope and gold gate
 
@@ -36,7 +38,7 @@ Memory provenance must include source chunk, source title/version, source passag
 ## Current hard blockers
 
 1. Expert component confirmation and two-reviewer adjudication are incomplete; zero development adjudication rows are resolved.
-2. Repository contains no documented redistribution grant for the guideline-derived chunk corpus. Do not upload source PDFs, chunk text, benchmark passages or question data to Kaggle until permissions are verified.
+2. The project owner authorized Colab processing for the scoped Kev pilot, but did not authorize Kaggle. Do not upload source PDFs, chunk text, benchmark passages or question data to Kaggle under that Colab-specific authorization.
 3. A Dense index matching the selected 13,895-chunk workbook-metadata corpus is absent. The nearby local index points to a different 13,894-chunk snapshot and cannot be substituted.
 4. Existing project model IDs are discoverable, but their exact revisions/runtime are not frozen for Kaggle. The current Ollama-backed embedding/generation path is not established on Kaggle.
 5. `src/evaluation/bidirectional_rag/run_experiment.py` is a guarded placeholder, not an A–F runner. The experiment implementation has not been reviewed.

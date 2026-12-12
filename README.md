@@ -25,3 +25,5 @@ See [`docs/COLAB_SETUP.md`](docs/COLAB_SETUP.md). Install dependencies from `req
 ## Experiment status
 
 Older CRAG, JEV/reranker, metadata, and RAGAS runs are historical evidence. Treat their outputs as frozen snapshots; do not overwrite them when running new experiments. Give each new run a dated directory under `outputs/` and record its configuration and question split.
+
+The scoped FTR-001–FTR-075 Kev reranking pilot has project-owner authorization for Google-hosted Colab processing recorded in [`configs/ftr_kev_75_colab.json`](configs/ftr_kev_75_colab.json). This does not authorize Kaggle uploads or public redistribution. The separate Kaggle pilot remains subject to its own gates; authorization does not resolve its gold-adjudication, matching-index, or implementation requirements.
