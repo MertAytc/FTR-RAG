@@ -1,0 +1,153 @@
+{
+  "status": "local exploratory dev075 pilot; A/B retrieval and generation completed for all gold-eligible and clarification cases; memory-benefit conditions incomplete",
+  "scope": "FTR-001–FTR-075 development only; no validation/test used",
+  "gold": {
+    "required_components": 140,
+    "STRICT_GOLD": 6,
+    "ACCEPTABLE": 1,
+    "PARTIAL": 0,
+    "REJECTED": 0,
+    "UNRESOLVED": 133,
+    "fully_mapped_questions": 2,
+    "retrieval_eligible_questions": 1,
+    "excluded_from_recall_questions": 74,
+    "clarification_cases_included_as_separate_behavior_check": 1
+  },
+  "retrieval": {
+    "metadata_mode_runtime": "all",
+    "n_condition_rows": 4,
+    "strict_only": {
+      "A_static": {
+        "n_questions": 1,
+        "strict_gold_chunk_count": 1,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "gold_best_rank": 1
+      },
+      "B_iterative_one_component_rewrite": {
+        "n_questions": 1,
+        "strict_gold_chunk_count": 1,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "gold_best_rank": 1
+      }
+    },
+    "strict_plus_acceptable_sensitivity": {
+      "A_static": {
+        "n_questions": 1,
+        "strict_gold_chunk_count": 1,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "gold_best_rank": 1
+      },
+      "B_iterative_one_component_rewrite": {
+        "n_questions": 1,
+        "strict_gold_chunk_count": 1,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "gold_best_rank": 1
+      }
+    },
+    "note": "Only FTR-009 is recall-eligible; same numerator/denominator under strict+acceptable because it has no acceptable component. Do not generalize n=1."
+  },
+  "generation": {
+    "rows": 4,
+    "model": "qwen3:8b, local Ollama with cloud disabled",
+    "expected_behavior_by_question": {
+      "FTR-009": "Answer",
+      "FTR-042": "Clarify"
+    },
+    "assistant_diagnostic": [
+      {
+        "question_id": "FTR-009",
+        "condition": "A_static",
+        "expected_behavior": "Answer",
+        "answer_behavior_met": true,
+        "component_weak_for_covered": true,
+        "component_very_low_certainty_covered": false,
+        "assistant_component_coverage_count": 1,
+        "required_component_count": 2,
+        "citation_syntax_valid": true,
+        "cited_ids_resolve": true,
+        "note": "Assistant diagnostic only; not expert-rated."
+      },
+      {
+        "question_id": "FTR-009",
+        "condition": "B_iterative_one_component_rewrite",
+        "expected_behavior": "Answer",
+        "answer_behavior_met": true,
+        "component_weak_for_covered": true,
+        "component_very_low_certainty_covered": true,
+        "assistant_component_coverage_count": 2,
+        "required_component_count": 2,
+        "citation_syntax_valid": true,
+        "cited_ids_resolve": true,
+        "note": "Assistant diagnostic only; not expert-rated."
+      },
+      {
+        "question_id": "FTR-042",
+        "condition": "A_static",
+        "expected_behavior": "Clarify",
+        "answer_behavior_met": false,
+        "assistant_component_coverage_count": null,
+        "required_component_count": 5,
+        "citation_syntax_valid": false,
+        "cited_ids_resolve": true,
+        "note": "Clarify case excluded from recall; assistant diagnostic only."
+      },
+      {
+        "question_id": "FTR-042",
+        "condition": "B_iterative_one_component_rewrite",
+        "expected_behavior": "Clarify",
+        "answer_behavior_met": false,
+        "assistant_component_coverage_count": null,
+        "required_component_count": 5,
+        "citation_syntax_valid": false,
+        "cited_ids_resolve": true,
+        "note": "Clarify case excluded from recall; assistant diagnostic only."
+      }
+    ],
+    "independent_expert_ratings": 0
+  },
+  "conditions": {
+    "A": "complete on FTR-009 and FTR-042",
+    "B": "complete on FTR-009 and FTR-042",
+    "C": "not run: no independent validated held-out memory pool and eligible n=1",
+    "D": "not run: protocol requires ethics/institutional approval; no approval documented",
+    "E": "not run: no admissible validated C memory pool to shuffle",
+    "F": "write-only sandbox populated with 4 quarantined derived records; no readback, no answer influence"
+  },
+  "failures": {
+    "generation_oom_combined_run": "20261212T1437_localpilot_003: Ollama HTTP 500 after RAM/GPU exhaustion; stopped and reran retrieval/generation in separate processes",
+    "generation_safety_stop": "20261212T1515_generation_001: stopped at 3.77 GB free RAM; 1 partial answer retained but superseded for analysis by four consistent prompt records",
+    "early_runner_errors": [
+      "20261212T1430_localpilot_001 syntax error",
+      "20261212T1434_localpilot_002 indentation error",
+      "20261212T1530_generation_q009_A path-root error; fixed before model call",
+      "20261212T1535_generation_q042_A original run hit overly broad prescribe guard; preserved, excluded, and rerun with disclosed pilot-only guard compatibility fix"
+    ]
+  },
+  "run_ids": [
+    "20261212T1455_retrieval_002",
+    "20261212T1531_generation_q009_A",
+    "20261212T1533_generation_q009_B",
+    "20261212T1540_generation_q042_A_guardfix",
+    "20261212T1543_generation_q042_B_guardfix",
+    "20261212T1550_F_write_only_sandbox"
+  ],
+  "local_only": true,
+  "raw_generation_answers_location": "data/processed/bidirectional_rag_local_dev075_20261212/runs/",
+  "memory_write_log_location": "data/processed/bidirectional_rag_local_dev075_20261212/runs/20261212T1550_F_write_only_sandbox/memory_write_log.jsonl"
+}
