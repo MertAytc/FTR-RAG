@@ -1,0 +1,152 @@
+{
+  "created_utc": "2026-12-12T09:56:04.081888+00:00",
+  "repo_head": "809bf1670aeed6ecacfd8d73bc6bd489daee132f",
+  "branch": "last_version_main",
+  "crosswalk_type": "automated/assisted evidence crosswalk; not independent expert adjudication",
+  "method": "v3 candidates transferred only on exact question match; existing 8-candidate lexical pool retained as unverified; STRICT_GOLD only when normalized gold passage is contained verbatim in canonical chunk and guideline-title token check passes; all other candidates UNRESOLVED pending semantic review. Answer components segmented at sentence/semicolon/newline boundaries.",
+  "classification_labels": [
+    "STRICT_GOLD",
+    "ACCEPTABLE",
+    "PARTIAL",
+    "REJECTED",
+    "UNRESOLVED"
+  ],
+  "corpus_chunk_count": 13895,
+  "corpus_file_sha256": {
+    "2017 American  Academy of Otolaryngology,Vertigo.chunks.json": "c4606b94a27a2003ff92fc249be184a464f956b93792bad1e126957c1a07ee73",
+    "2017 APTA Neck Pain.chunks.json": "56cab4b68f9b1f63f9ce17020b09d71ff6f826591772ae683e549adb7b72f921",
+    "2018 APTA,Knee Pain and Mobility.chunks.json": "41c75a48e6aafea1c09ca073892af4e210b728f0cfc8189c8d65f0834d407adf",
+    "2019 APTA, Patellofemoral Pain_.chunks.json": "91a7f9f291b76be1ce13ac26b2d6e202a44df6a24799b40336e4958b6b73386f",
+    "2020 APTA Heart Failure.chunks.json": "dfa7d3f9104d26b8281495ce14815c7212624f243b85f42dbcfdfd37add9378e",
+    "2020 APTA, Physical Therapy Evaluation and Treatment After Concussion Mild Traumatic Brain Injury.chunks.json": "7866c3e90b97593db898bf72bdf29437e7ea0ec00b080152a3125080013849aa",
+    "2020 APTA,Oncologic Physical Therapy.chunks.json": "c8edbc132ff2df85165f8f07b47bb23380958f3180c47e0d0a513a96628c9ac5",
+    "2021 AAOS,Osteoarthritis of the Knee.chunks.json": "97e48f7f934431f6e4b2d6a8d6502ea30b227f0ee27711433a370370317c59e4",
+    "2021 APTA, Hip Fracture.chunks.json": "ac2bd17c57f26cc67d8af583582e432d24251d29ef328c5bf4d57a8e8710a20a",
+    "2021 APTA, Lateral Ankle Ligament Sprains.chunks.json": "031b2e36c909b35533b04547fbd1823484921da63156bfd3bae73eb269595abf",
+    "2021 APTA,Low Back Pain.chunks.json": "fc055c8c2c21fee29773046fbd7c572c7d7c86fd7ebdfd57d8b8ee0586f6e3cc",
+    "2021 VA_DoD,TRAUMATIC BRAIN INJURY.chunks.json": "35d2a97b5a1bb6f9b59c5e5a482c5e5d08ab65b261414b6112ffc2b322e5f493",
+    "2022 American Collegecise,Rheumatoid Arthritis.chunks.json": "940abae5c969c73328c66801087908c1123d43f8e2103b17fa403580acf8b908",
+    "2022 APTA ,Venous Thromboembolism.chunks.json": "af7d4333f574eaa8c749fef824773447ed9058cee1419c9e31a07bc327122a03",
+    "2022 APTA Geriatrics,Osteoporosis.chunks.json": "cc6487b752ce3a501f2eba3425226c7e98012f9ff7e849fe668ec2655a7e7d2b",
+    "2022 APTA, Vestibular Rehabilitation_.chunks.json": "5cf5f6c72bf049028e3d12d6ee966fbb541e627a7112f4efdb7c54cee579f95f",
+    "2022 APTA,Hamstring Strain Injury.chunks.json": "e06fc063c5fb3a074484c87811cccfcf821d3b3d1f4e8fde6a9a2b2f919b374d",
+    "2022 APTA,Lateral Elbow Pain.chunks.json": "84be97d2c1745c1876168dd6afdf3c6dc103c26d50844831aebdbefb1b0755bf",
+    "2022 APTA,Parkinson Disease.chunks.json": "e3ef7a36ab94b3a3d087ef7d4f103b8b86176be052c9e7cf91a6c8d84e50eb0f",
+    "2022 NICE Osteoarthritis.chunks.json": "9f53c93e28961a7706752bf99720f7b81091c2aaf33cc2379d71e69819cec4f3",
+    "2023 American Thoracic Society,Pulmonary Rehabilitation for Adults.chunks.json": "7af3884817e08582cb96f2dc24f968d87028927608621225f4fcd87cd8c35a27",
+    "2023 APTA Ligament  Injury.chunks.json": "a1cfbd213eb7d375f1f9fb4f2bdce480334d86c9cff88eca3ede992b24775999",
+    "2023 APTA, Glenohumeral Joint Osteoarthritis.chunks.json": "52b78355875192002450b6f4d60d70102d536dc17435b17f7fdf975f562d6c27",
+    "2023 APTA, Plantar Fasciitis.chunks.json": "d98a2abe2083ba6e175bd8d09981d73bf9e678b56d5f1e0c835259224bcdf296",
+    "2023 APTA,Hip Pain.chunks.json": "65279d31f5c4629f519660803fc0ee7f2366b42ad1d7c2c6fa715f75b968d71f",
+    "2023 ASPETAR, ACL reconstruction.chunks.json": "ba60c6738c2ba3c6ffc38005d4f3b7e23f49f4b20d7d8aaa7a6756cf45e565c6",
+    "2023 IWGDF foot ulcers in persons with diabetes.chunks.json": "817c013bfd5c42d9e502361e80e6d64cb32b5b88726c727fee9294338872c6ac",
+    "2023 WHO Neurological conditions.chunks.json": "38545a27bbd9d1e0af1f98b5cbb49a1cc14da4cbcab6e817c35d1ed0171d6078",
+    "2023 WHO, Cardiopulmonary conditions_.chunks.json": "797fd94f4777eebbb7be9d902ef7c4bc7c377073805644d3a5063e7d1ceadba0",
+    "2023 WHO,Musculoskeletal conditions.chunks.json": "7cd2563ae8221c94ab5bf2a63043c22d498c4df335ede01bfbbc40ec3dd9ebcf",
+    "2024 APTA, Distal Radius Fracture  Rehabilitation.chunks.json": "1dd36742b7727db965c38187e3e428a289ef9431457a20aeb0b024671bbae266",
+    "2024 APTA, Telerehabilitation in Physical Therapist.chunks.json": "f2d12e50470e97ef907191037a64f3558e1f5ea44cc60cf07ef461829b000375",
+    "2024 APTA,Achilles Tendinopathy.chunks.json": "641d3f3b94893ea1b11af079514d62bbee70cca8724a68a10388f34377909074",
+    "2024 BESS_BOA, arthroscopic shoulder stabilisation surgery.chunks.json": "2d7c484d01fa78035461aed14c3260d808259215a3088d658fceb6f5dce31b64",
+    "2024 VA_DoD, STROKE REHABILITATION.chunks.json": "f6aed17979399baab2b1eee72731e69d70bc98902ddb925ce900250030e493bc",
+    "2024 VA_DOD,LOWER LIMB AMPUTATION.chunks.json": "9218ae90154ac47bfa85a9aa95dcba6947a3c343f746daa3feeb9de16861dfd5",
+    "2025  Improve Function in  Lung Cancer.chunks.json": "7f5a9b951307d31a52250c705daddd9774949882b6863d9081a6c044d591169d",
+    "2025 AAOS Rotator cuff.chunks.json": "adbbf2daae73191f3767fb89398432667dc4d5f26bec23709dbfb411997ca6a8",
+    "2025 APTA, Hip Pain and Mobility Deficits_.chunks.json": "5989235bc4e3a93645580c1892f71828cd784a63d4d3cc1ac6c26deeaa84173a",
+    "2025 APTA-Geriatrics,Management of Fall Risk.chunks.json": "88ae428bb0fedcac8a50950962104fd9f9229be47a67223e194db936ccdbc02d",
+    "2025 EULAR,inflammatory arthritis and osteoarthritis.chunks.json": "81be21ee7976273e7c0602d27ce4605fe32a14af79a4e9e82766cd245aef45bf",
+    "2025 European Respiratory Society,bronchiectasis.chunks.json": "23963f3f35ea81a91bca67559ec5d5c5ece44e5f649bd67f23e8d04e10a0d083",
+    "2025 ISCOS,spinal cord injuries.chunks.json": "d0c2139e4e5d00045ea928968eaaa3f34975036da2d2f0dbe7ad72be74eadfe8",
+    "2025 journal of orthopaedic & sports physical therapy,Rotator Cuff Tendinopathy.chunks.json": "48d666866a697131fbf9b9bbf79999b893f0c156b68cb65be363eb3761e4122d",
+    "2025, European Stroke Organisation.chunks.json": "db469482931881042ab20f49dad78f3b029826c0da86a05ef899586a920ef038",
+    "2026 ADA, Diabetes Mellitus.chunks.json": "f1e48abf4a1c8bef5e8aba7031338a1988a7ef6dd1129af1940f6368c4f52b64",
+    "2026 AHA_ACC Cardiovascular-Kidney-Metabolic Syndrome.chunks.json": "5b7f7f58b3719c1ef615c6a2da977925b5d375f4353cc2fdea82f8a2ae5a101e",
+    "2026 AHA_ASA,Adult Stroke Rehabilitation.chunks.json": "b72a9765ca496009512d6662e93d60e2602c18b842472489d65c2b54d06e0c01",
+    "2026 APTA Children With Developmental Coordination Disorder.chunks.json": "a30c5a616da37e5db23b33e15d2af95c5f0b4f0098e2baa7cef4d9f149c54d3b",
+    "2026 APTA Hand Pain and Sensory Deficits_.chunks.json": "6db54a65d76973669e06580c6b9df835012e730ca0d1e573be97e61c9136b754",
+    "2026 APTA,of total knee arthroplasty.chunks.json": "11d19565ff24b1c9bf954f0d9bdb90c88a41bfc60e3c5b82b72e83be6f7435c8",
+    "2026 ESC Guidelines on cardiac rehabilitation_.chunks.json": "4435027410739f0ef002f5e04a68d4c9b5e336ec8398560167571f4331342d9d"
+  },
+  "input_files": {
+    "data\\benchmarks\\expert_150_20261211\\questions_200_en.json": "64a4adc72fb0b54157dfaa267f05b58b87f693b30f67feb220f3cce177f62fc3",
+    "data\\benchmarks\\expert_150_20261211\\splits\\development_001_075.json": "07aa83676e236d5cccb6f61d615e7f8c770c3bb0967c3bef034101847e3a9e72",
+    "data\\benchmarks\\expert_150_20261211\\splits\\validation_076_150.json": "e6068466c71f53a19064af9124bf186ad6fdf1ab3bc371ce2efbc9ddab6b0678",
+    "data\\benchmarks\\expert_150_20261211\\splits\\test_151_200.json": "3b3a5ce6d9a123db0718c70c85d5588adf614cf565c9d5e67fd8d9ed1533f377",
+    "data\\processed\\retrieval_100_goldchunks_v3\\frozen\\FTR_RAG_100_Benchmark_Questions_GoldChunks_v3.json": "7ba106ea22b376658e498210532d1cb14037fbcc750eafd82e207f73ba024c3b",
+    "data\\annotations\\bidirectional_rag_gold_20261212\\expert_chunk_candidate_review.csv": "c9f08c71597c8dd786ee4764f70887c185f4cbb1b3d995583f8665c4e829bd35",
+    "user_supplied_workbooks/FTR_RAG 150 Questions full.xlsx": "ee90561e67e8e68432f1b0f8c0eac5f0352865b27fdf8cb4c6c5ebe8e1b8e3dd",
+    "user_supplied_workbooks/FTR_RAG 150 soru Türkçe.xlsx": "b481d7d322495ca428958575687bbb8550cf5c4b41233a2584298e7d648c8edc",
+    "user_supplied_workbooks/guideline_metadata_workbook_.xlsx": "e0e443417bf4fe50b66502826b2ad695a728c194ce447c9c2dc1347147be8727"
+  },
+  "split_question_counts": {
+    "development": 75,
+    "validation": 75,
+    "test": 50
+  },
+  "candidate_chunk_counts": {
+    "UNRESOLVED": 1715,
+    "STRICT_GOLD": 45
+  },
+  "candidate_class_by_split": {
+    "development": {
+      "UNRESOLVED": 733,
+      "STRICT_GOLD": 27
+    },
+    "validation": {
+      "UNRESOLVED": 584,
+      "STRICT_GOLD": 16
+    },
+    "test": {
+      "UNRESOLVED": 398,
+      "STRICT_GOLD": 2
+    }
+  },
+  "previous_v3_suggested_label_counts": {
+    "ACCEPTABLE": 43,
+    "PARTIAL": 322,
+    "none": 1353,
+    "STRICT_GOLD": 40,
+    "REJECTED": 2
+  },
+  "prior_v3_suggestions_still_unresolved": {
+    "ACCEPTABLE": 38,
+    "PARTIAL": 322,
+    "none": 1322,
+    "STRICT_GOLD": 31,
+    "REJECTED": 2
+  },
+  "question_component_summary": {
+    "development": {
+      "questions": 75,
+      "all_components_literal_matched": 0,
+      "unresolved_components": 164,
+      "component_count": 167
+    },
+    "validation": {
+      "questions": 75,
+      "all_components_literal_matched": 0,
+      "unresolved_components": 135,
+      "component_count": 138
+    },
+    "test": {
+      "questions": 50,
+      "all_components_literal_matched": 0,
+      "unresolved_components": 91,
+      "component_count": 91
+    }
+  },
+  "questions_with_literal_strict_passage_chunk": 31,
+  "questions_with_literal_strict_passage_chunk_by_split": {
+    "development": 18,
+    "validation": 11,
+    "test": 2
+  },
+  "excel_json_mismatches": [],
+  "excel_json_mismatch_count": 0,
+  "guideline_metadata_coverage": {
+    "workbook_sources": 52,
+    "corpus_source_ids": 52,
+    "shared_source_ids": 52,
+    "unmatched_workbook_source_ids": []
+  },
+  "strict_gold_count_is_not_experiment_authorization": true
+}

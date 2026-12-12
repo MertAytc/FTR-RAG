@@ -1,0 +1,11 @@
+Kaggle experiment handoff files (do not upload until guideline redistribution permission is confirmed)
+- data/annotations/bidirectional_rag_gold_crosswalk_20261212_v2/question_crosswalk.csv
+- data/annotations/bidirectional_rag_gold_crosswalk_20261212_v2/chunk_classification.csv
+- data/annotations/bidirectional_rag_gold_crosswalk_20261212_v2/manifest.json
+- data/benchmarks/expert_150_20261211/questions_200_en.json
+- data/benchmarks/expert_150_20261211/splits/development_001_075.json
+- data/benchmarks/expert_150_20261211/splits/validation_076_150.json
+- data/benchmarks/expert_150_20261211/splits/test_151_200.json
+- data/processed/chunks_context_tables_v1_workbook_metadata/ (local corpus; 236 MB JSON, permission review required)
+- Matching Dense index built from exactly this corpus/version (not present in the committed branch; recreate only on Kaggle after permission review)
+Source PDFs are not included. Do not mix derived-memory hits into canonical evidence recall.
