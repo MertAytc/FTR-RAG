@@ -232,7 +232,7 @@ def write_rankings_and_metrics(config: dict[str, Any], work_dir: Path, output_di
     }
     runtime_meta = Path("/content/ftr_kev_75/runtime_metadata.json")
     if runtime_meta.exists():
-        run_config["runtime_metadata"] = load_json(runtime_meta)
+        run_config["runtime_metadata"] = json.loads(runtime_meta.read_text(encoding="utf-8"))
     (output_dir / "run_config.json").write_text(json.dumps(run_config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # Blind IDs are stable within this output but contain neither question nor
