@@ -20,3 +20,18 @@ data/chunker_test/input/*.pdf
 data/chunker_test/input/*.pdf
 
 *.pdf
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+venv/
+.vscode/
+.idea/
+node_modules/
+.pytest_cache/
+tmp/
+outputs/
+*.sqlite3
+*.db
