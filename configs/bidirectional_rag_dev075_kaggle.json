@@ -1,0 +1,69 @@
+{
+  "protocol_version": "1.1-dev075-pilot",
+  "pilot_scope": {
+    "split_name": "development",
+    "split_file": "data/benchmarks/expert_150_20261211/splits/development_001_075.json",
+    "question_id_prefix": "FTR",
+    "question_id_range": [1, 75],
+    "question_count": 75,
+    "allowed_question_ids_file": "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261212_v3/pilot_question_eligibility.csv"
+  },
+  "seed": 20261212,
+  "metadata_mode": "all",
+  "corpus_dir": "data/processed/chunks_context_tables_v1_workbook_metadata",
+  "annotation_dir": "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261212_v3",
+  "top_k": 5,
+  "retrieval": {
+    "dense_top_n": 40,
+    "bm25_top_n": 40,
+    "rrf_k": 60,
+    "dense_weight": 1.0,
+    "bm25_weight": 0.85,
+    "reranker_top_k": 5,
+    "max_iterative_rounds": 1
+  },
+  "conditions": [
+    {"id": "A_static", "memory_read": false, "memory_write": false, "iterative_retrieval": false},
+    {"id": "B_iterative_no_memory", "memory_read": false, "memory_write": false, "iterative_retrieval": true},
+    {"id": "C_validated_memory", "memory_read": true, "memory_write": true, "iterative_retrieval": false, "memory_validation": "source-linked_and_expert-approved"},
+    {"id": "D_shuffled_memory", "memory_read": true, "memory_write": false, "iterative_retrieval": false, "memory_order": "fixed-seed-shuffled"},
+    {"id": "E_write_only", "memory_read": false, "memory_write": true, "iterative_retrieval": false},
+    {"id": "F_naive_unverified_memory_isolated", "memory_read": true, "memory_write": true, "iterative_retrieval": false, "sandbox_only": true, "primary_clinical_metrics": false}
+  ],
+  "model_ids_from_existing_project_configuration": {
+    "embedding": "qwen3-embedding:0.6b",
+    "generation": "qwen3:8b",
+    "reranker": "BAAI/bge-reranker-v2-m3",
+    "versions_and_kaggle_runtime_verified": false
+  },
+  "gold_policy": {
+    "labels": ["STRICT_GOLD", "ACCEPTABLE", "PARTIAL", "REJECTED", "UNRESOLVED"],
+    "primary_retrieval_gold": ["STRICT_GOLD"],
+    "sensitivity_gold": ["STRICT_GOLD", "ACCEPTABLE"],
+    "exclude_partial_unresolved": true,
+    "require_two_expert_consensus": true
+  },
+  "memory_safety": {
+    "only_development_questions_may_write": true,
+    "citation_chunk_id_required": true,
+    "source_version_required": true,
+    "expert_approval_required_for_primary_memory": true,
+    "unverified_entries_quarantined": true,
+    "test_writeback": false,
+    "clinical_use": false
+  },
+  "sharing_and_execution_gates": {
+    "guideline_redistribution_permission_confirmed": false,
+    "two_expert_gold_adjudication_complete": false,
+    "matching_dense_index_available": false,
+    "model_runtime_and_versions_frozen": false,
+    "experiment_runner_implemented_and_reviewed": false,
+    "memory_build_evaluation_split_frozen": false,
+    "naive_memory_ethics_approval": false,
+    "experiment_execution_enabled": false
+  },
+  "output_dir": "pilot_outputs/dev075",
+  "kaggle_secrets_required": [],
+  "secret_provider_decision": "pending model/runtime freeze; any required key must be stored only in Kaggle Secrets",
+  "no_secrets_in_notebook_or_repository": true
+}

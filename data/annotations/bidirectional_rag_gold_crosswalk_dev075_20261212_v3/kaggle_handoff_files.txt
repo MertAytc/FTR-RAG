@@ -1,0 +1,12 @@
+FTR-001–FTR-075 development pilot only. Do not add any other question split.
+
+Permission-cleared pilot inputs required before upload:
+- data/benchmarks/expert_150_20261211/splits/development_001_075.json
+- data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261212_v3/question_crosswalk.jsonl
+- data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261212_v3/chunk_classification.jsonl
+- data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261212_v3/pilot_question_eligibility.jsonl
+- data/processed/chunks_context_tables_v1_workbook_metadata/ (13,895 chunks; redistribution permission must be confirmed first)
+- Dense index built from exactly those chunk files (currently unavailable; do not substitute a different snapshot)
+- configs/bidirectional_rag_dev075_kaggle.json
+
+Do not upload guideline PDFs, unscoped benchmark files, validation/test split files, credentials, or unresolved annotation files as adjudicated gold. The current gold, sharing, runtime, runner, and memory-isolation gates are false; current handoff is not execution-ready.
