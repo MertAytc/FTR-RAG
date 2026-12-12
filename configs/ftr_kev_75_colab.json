@@ -3,8 +3,12 @@
   "experiment": "Kev E3 reranking pilot",
   "repository": {
     "url": "https://github.com/MertAytc/FTR-RAG.git",
-    "branch": "last_version_main",
-    "commit": "cee448f4a3dc67fec4724b7dbafe250afc74c92e"
+    "branch": "codex/ftr-kev-75-experiment",
+    "base_commit": "f6993b6364b03c92ab5e4dbe695206c6145b50ef",
+    "baseline_reference_branch": "last_version_main",
+    "baseline_reference_commit": "cee448f4a3dc67fec4724b7dbafe250afc74c92e",
+    "authorization_branch": "codex/ftr-kev-colab-authorization",
+    "authorization_commit": "f6993b6364b03c92ab5e4dbe695206c6145b50ef"
   },
   "pilot_scope": {
     "split_name": "development",
@@ -43,11 +47,37 @@
       "k": 60,
       "dense_weight": 1.0,
       "bm25_weight": 0.85
-    }
+    },
+    "bm25_metadata_mode": "not_applicable_to_this_reranking_pilot; A-F Kaggle memory protocol only",
+    "bm25_current_behavior": "BM25 indexes chunk text; section/subsection metadata contributes only to chunk-role/reference penalty"
+  },
+  "corpus": {
+    "path": "data/processed/chunks",
+    "file_count": 86,
+    "unique_chunk_count": 13894,
+    "bytes": 219015193,
+    "directory_sha256": "4eb569e5e1ea6ad40c00acf1794d740d0e039b4919a25c75e7bd36ec53731419",
+    "directory_hash_method": "sorted repository-relative POSIX filename UTF-8 + NUL + raw SHA-256 digest bytes per file, then SHA-256",
+    "same_as_13895_workbook_metadata_snapshot": false
+  },
+  "kev": {
+    "repository": "https://github.com/jaredpalmer/kev.git",
+    "server_commit": "6b719c3c3f367295f6ef336f4f751cf5ff970abc",
+    "checkpoint": "jaredpalmer/kev-0.8b@9a45d25e",
+    "checkpoint_archive_bytes": 45813161,
+    "base_model": "Qwen/Qwen3.5-0.8B-Base@dc7cdfe2",
+    "base_weights_bytes": 1746942600,
+    "api": "POST /v1/systemone",
+    "score_semantics": "expected index over ordered rubric levels; score/4 maps five-level expected index to [0,1], with raw score/probabilities/legend retained",
+    "requests_per_candidate": 1,
+    "score_dimensions_per_request": 4
   },
   "evaluation_constraints": {
     "crosswalk_file": "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261212_v9/manifest.json",
     "crosswalk_is_independent_expert_adjudication": false,
+    "crosswalk_manifest_sha256": "5b927f3f57b6f3b3af2ae200c35bb2b2ee2302490a2b005532ddb29482789f64",
+    "component_crosswalk_sha256": "b339cbe9cdb54a808be4dc1f513c7b147aec9a868e3458027b2975061aa31bcf",
+    "eligibility_sha256": "f64060df6dcecdc606fbde9849876325e4c6969475acbd0af6b4130d40f71dd0",
     "retrieval_metric_eligible_questions_reported_from_manifest_only": true,
     "no_gold_inference_for_unresolved_candidates": true,
     "no_clinical_generalization": true

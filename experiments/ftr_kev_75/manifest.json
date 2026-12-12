@@ -1,0 +1,601 @@
+{
+  "schema_version": "ftr-kev-75-manifest-v1",
+  "created_local": "2026-12-12 Europe/Istanbul",
+  "repo_branch": "codex/ftr-kev-75-experiment",
+  "repo_base_commit": "f6993b6364b03c92ab5e4dbe695206c6145b50ef",
+  "authorization_branch": "codex/ftr-kev-colab-authorization",
+  "authorization_scope": "Process FTR-001–FTR-075 benchmark questions and guideline-derived passages in Google-hosted Colab for this Kev reranking pilot only.",
+  "repository_reference": {
+    "url": "https://github.com/MertAytc/FTR-RAG.git",
+    "branch": "codex/ftr-kev-75-experiment",
+    "base_commit": "f6993b6364b03c92ab5e4dbe695206c6145b50ef",
+    "baseline_reference_branch": "last_version_main",
+    "baseline_reference_commit": "cee448f4a3dc67fec4724b7dbafe250afc74c92c",
+    "authorization_branch": "codex/ftr-kev-colab-authorization",
+    "authorization_commit": "f6993b6364b03c92ab5e4dbe695206c6145b50ef"
+  },
+  "question_split": {
+    "path": "data/benchmarks/expert_150_20261211/splits/development_001_075.json",
+    "sha256": "07aa83676e236d5cccb6f61d615e7f8c770c3bb0967c3bef034101847e3a9e72",
+    "count": 75,
+    "ordered_ids": [
+      "FTR-001",
+      "FTR-002",
+      "FTR-003",
+      "FTR-004",
+      "FTR-005",
+      "FTR-006",
+      "FTR-007",
+      "FTR-008",
+      "FTR-009",
+      "FTR-010",
+      "FTR-011",
+      "FTR-012",
+      "FTR-013",
+      "FTR-014",
+      "FTR-015",
+      "FTR-016",
+      "FTR-017",
+      "FTR-018",
+      "FTR-019",
+      "FTR-020",
+      "FTR-021",
+      "FTR-022",
+      "FTR-023",
+      "FTR-024",
+      "FTR-025",
+      "FTR-026",
+      "FTR-027",
+      "FTR-028",
+      "FTR-029",
+      "FTR-030",
+      "FTR-031",
+      "FTR-032",
+      "FTR-033",
+      "FTR-034",
+      "FTR-035",
+      "FTR-036",
+      "FTR-037",
+      "FTR-038",
+      "FTR-039",
+      "FTR-040",
+      "FTR-041",
+      "FTR-042",
+      "FTR-043",
+      "FTR-044",
+      "FTR-045",
+      "FTR-046",
+      "FTR-047",
+      "FTR-048",
+      "FTR-049",
+      "FTR-050",
+      "FTR-051",
+      "FTR-052",
+      "FTR-053",
+      "FTR-054",
+      "FTR-055",
+      "FTR-056",
+      "FTR-057",
+      "FTR-058",
+      "FTR-059",
+      "FTR-060",
+      "FTR-061",
+      "FTR-062",
+      "FTR-063",
+      "FTR-064",
+      "FTR-065",
+      "FTR-066",
+      "FTR-067",
+      "FTR-068",
+      "FTR-069",
+      "FTR-070",
+      "FTR-071",
+      "FTR-072",
+      "FTR-073",
+      "FTR-074",
+      "FTR-075"
+    ],
+    "ids_are_exact_FTR_001_075": true
+  },
+  "corpus": {
+    "path": "data/processed/chunks",
+    "file_count": 86,
+    "chunk_records": 13894,
+    "unique_chunk_ids": 13894,
+    "duplicate_chunk_ids": 0,
+    "bytes": 219015193,
+    "hash_method": "sorted relative POSIX filename UTF-8 + NUL + raw per-file SHA-256 digest bytes, then SHA-256",
+    "combined_sha256": "4eb569e5e1ea6ad40c00acf1794d740d0e039b4919a25c75e7bd36ec53731419",
+    "same_as_13895_workbook_metadata_snapshot": false,
+    "source_files": [
+      {
+        "path": "data/processed/chunks/2017 American  Academy of Otolaryngology,Vertigo.chunks.json",
+        "bytes": 3166899,
+        "sha256": "b260397112d9d5e72956370342b45480fba36817dbe525b278b2fb7bcb5bcd19"
+      },
+      {
+        "path": "data/processed/chunks/2017 American  Academy of Otolaryngology,Vertigo.tables.json",
+        "bytes": 3042,
+        "sha256": "1d159e094cbc19dbca9bc66ad7d9fb504c563ce492e1ff670969e466317b7631"
+      },
+      {
+        "path": "data/processed/chunks/2017 APTA Neck Pain.chunks.json",
+        "bytes": 5755240,
+        "sha256": "26f02b17faacb18b87c84980d6d26689ccec17ad5ccab96751c6b1c5a6e8ebe4"
+      },
+      {
+        "path": "data/processed/chunks/2017 APTA Neck Pain.tables.json",
+        "bytes": 14120,
+        "sha256": "2020287725040072993ebcf85daa0082d55e4051890dae32e984469cbd4566d2"
+      },
+      {
+        "path": "data/processed/chunks/2018 APTA,Knee Pain and Mobility.chunks.json",
+        "bytes": 2851825,
+        "sha256": "b409c000f7d6ffd68ccb3b731dea06d3cd5d4cc142780cae31b205d0874ee09d"
+      },
+      {
+        "path": "data/processed/chunks/2018 APTA,Knee Pain and Mobility.tables.json",
+        "bytes": 8454,
+        "sha256": "59737a543fc39a8ee1b723faa06c1e4198752dd8e14e663f85cc189a1783941d"
+      },
+      {
+        "path": "data/processed/chunks/2019 APTA, Patellofemoral Pain_.chunks.json",
+        "bytes": 6770194,
+        "sha256": "288cc1af79414ce448cdebbb263c1d52224ef2f2fa77510c5414fa4e8c363fbb"
+      },
+      {
+        "path": "data/processed/chunks/2019 APTA, Patellofemoral Pain_.tables.json",
+        "bytes": 6878,
+        "sha256": "c7e56bf98a8b485ce37dcd54a274376fa654f20d77ceb394a4a7ffcdb5f93485"
+      },
+      {
+        "path": "data/processed/chunks/2020 APTA Heart Failure.chunks.json",
+        "bytes": 5679142,
+        "sha256": "018e547eb66f05ea0f963a04026661ee65f58e0afc4aa971db437eddb10bad2e"
+      },
+      {
+        "path": "data/processed/chunks/2020 APTA Heart Failure.tables.json",
+        "bytes": 21777,
+        "sha256": "f66a3fe3976ae5f3d8efe69b7ac987b218b96549a453d219cade8fd44685af29"
+      },
+      {
+        "path": "data/processed/chunks/2020 APTA, Management of Fall Risk.chunks.json",
+        "bytes": 4585302,
+        "sha256": "20147563270f7d5e964985f92f890721dbb40380fb49cc077021fa415f6c8944"
+      },
+      {
+        "path": "data/processed/chunks/2020 APTA, Management of Fall Risk.tables.json",
+        "bytes": 5724,
+        "sha256": "2b361afad97c7dbd569efb1bbc60084c2cb064fd641605139101ce280a4c848a"
+      },
+      {
+        "path": "data/processed/chunks/2020 APTA,Oncologic Physical Therapy.chunks.json",
+        "bytes": 2808631,
+        "sha256": "a6161abd1f3a1ed9cbbf4f381c6018c1ea3fe318761c0c8114aa47269cf40e59"
+      },
+      {
+        "path": "data/processed/chunks/2020 APTA,Oncologic Physical Therapy.tables.json",
+        "bytes": 24176,
+        "sha256": "a6ea8e8d99dbcd948bb0d616584c2fad30de1b8e96ad47e2282d47b93fa6bb6f"
+      },
+      {
+        "path": "data/processed/chunks/2021 AAOS,Osteoarthritis of the Knee.chunks.json",
+        "bytes": 2635238,
+        "sha256": "b2f7d605edab5e696a7c062ca129aa64b10db30796d08df49fe7bc79e76dabb6"
+      },
+      {
+        "path": "data/processed/chunks/2021 AAOS,Osteoarthritis of the Knee.tables.json",
+        "bytes": 8854,
+        "sha256": "e3bb96bf9424874c5cb7424c99968de5866d471a51afc5434d22fdb1c07b1084"
+      },
+      {
+        "path": "data/processed/chunks/2021 APTA, Hip Fracture.chunks.json",
+        "bytes": 4742602,
+        "sha256": "25d18debb168ce7352d1518dbe91cb4a101400299d0ea7508a9dc62fd4e2caf1"
+      },
+      {
+        "path": "data/processed/chunks/2021 APTA, Hip Fracture.tables.json",
+        "bytes": 22252,
+        "sha256": "c19bbce11f4ba0af5a296a69bc0b6cf1a235b5badccc6a4fd821f78292a87b36"
+      },
+      {
+        "path": "data/processed/chunks/2021 APTA, Lateral Ankle Ligament Sprains.chunks.json",
+        "bytes": 5192283,
+        "sha256": "fd96e16ebb5419c4ca32ad7b0ccd93c0ee449281e1e4b403124f7fd0562ceb51"
+      },
+      {
+        "path": "data/processed/chunks/2021 APTA, Lateral Ankle Ligament Sprains.tables.json",
+        "bytes": 7209,
+        "sha256": "0a5d5495fb55df265726459ccf3fe093c2489e7269e0a5016a326667755496b7"
+      },
+      {
+        "path": "data/processed/chunks/2021 APTA,Low Back Pain.chunks.json",
+        "bytes": 2917007,
+        "sha256": "27278f508789889ef7ce835753035ce583bf071124512caafc0ef6237ca1be28"
+      },
+      {
+        "path": "data/processed/chunks/2021 VA_DoD,TRAUMATIC BRAIN INJURY.chunks.json",
+        "bytes": 3147168,
+        "sha256": "df34056a3ab815490804b568c3a81570ea744be8b727dca13d6c73c9b7a8a563"
+      },
+      {
+        "path": "data/processed/chunks/2021 VA_DoD,TRAUMATIC BRAIN INJURY.tables.json",
+        "bytes": 221431,
+        "sha256": "3c9df7c8a281b2e707f1176b2dbc0033188aa86e6f9ebff0d92a048d407477c6"
+      },
+      {
+        "path": "data/processed/chunks/2022 American Collegecise,Rheumatoid Arthritis.chunks.json",
+        "bytes": 556854,
+        "sha256": "1fe4f902a57153135ffaa0d9ca0a29d8fceb5a2194fd5bfb05645ce08df839eb"
+      },
+      {
+        "path": "data/processed/chunks/2022 American Collegecise,Rheumatoid Arthritis.tables.json",
+        "bytes": 29087,
+        "sha256": "26feb3ca1bd33e7f61a18f1fed9e1e1dadba7e98c835b2ba3060b1118bc23384"
+      },
+      {
+        "path": "data/processed/chunks/2022 APTA ,Venous Thromboembolism.chunks.json",
+        "bytes": 7501678,
+        "sha256": "81ed8818eccaabf66b6ea3611f3c3bd280fef97782a74a3241da0cc70093557f"
+      },
+      {
+        "path": "data/processed/chunks/2022 APTA Geriatrics,Osteoporosis.chunks.json",
+        "bytes": 668196,
+        "sha256": "15a32ab4bbb39dc0bc81c6070f507fbc7bcf8d1cd3d5f87af0731a8915e1a1af"
+      },
+      {
+        "path": "data/processed/chunks/2022 APTA Geriatrics,Osteoporosis.tables.json",
+        "bytes": 27462,
+        "sha256": "10c75411e64bc54f19ba1fdd1bc8eaee36f60aeb1b6eb2d70ceadeaaa516dcdb"
+      },
+      {
+        "path": "data/processed/chunks/2022 APTA, Vestibular Rehabilitation_.chunks.json",
+        "bytes": 2458616,
+        "sha256": "e11aa28b0c774b13bd71bdbd63b950dd6ed49181a006b5957490683e24ce3880"
+      },
+      {
+        "path": "data/processed/chunks/2022 APTA, Vestibular Rehabilitation_.tables.json",
+        "bytes": 52967,
+        "sha256": "a55dc71ad5f7e205136922cefe9c2eeee88f78e727681e14e1855eb126e0460d"
+      },
+      {
+        "path": "data/processed/chunks/2022 APTA,Hamstring Strain Injury.chunks.json",
+        "bytes": 2386217,
+        "sha256": "76f725a4ab3304dc417d62005a13b60b0a98e3848f04879f22a382cda35061a6"
+      },
+      {
+        "path": "data/processed/chunks/2022 APTA,Lateral Elbow Pain.chunks.json",
+        "bytes": 5444928,
+        "sha256": "e4fa7ea12bb29858de622021e1f739806d2d20a930d66683e85008278c154b46"
+      },
+      {
+        "path": "data/processed/chunks/2022 APTA,Parkinson Disease.chunks.json",
+        "bytes": 7604962,
+        "sha256": "f7266651652a04b53fd0362ac813d98e4bbac3c0055674e53d641b8b122af4a3"
+      },
+      {
+        "path": "data/processed/chunks/2022 NICE Osteoarthritis.chunks.json",
+        "bytes": 663457,
+        "sha256": "3d698335500b496cbf1df7715c3acb8b0f0437127d9bc8149ed1dbdd08dec9e3"
+      },
+      {
+        "path": "data/processed/chunks/2023 American Thoracic Society,Pulmonary Rehabilitation for Adults.chunks.json",
+        "bytes": 1925914,
+        "sha256": "2925b38e646f86fe57ed71712c540abddc2b5cdb7a790c8f7ea000cb3ea950fc"
+      },
+      {
+        "path": "data/processed/chunks/2023 APTA Ligament  Injury.chunks.json",
+        "bytes": 1574862,
+        "sha256": "c2061e00a8768175f8ae7e8ec1f48bff59662f7fbb02643fd22734a16cb47478"
+      },
+      {
+        "path": "data/processed/chunks/2023 APTA Ligament  Injury.tables.json",
+        "bytes": 3467,
+        "sha256": "fc595bcbce834c7c73dfe2d92ec786b910a48478b5d1a940a195b49ba1f626d6"
+      },
+      {
+        "path": "data/processed/chunks/2023 APTA, Glenohumeral Joint Osteoarthritis.chunks.json",
+        "bytes": 4445157,
+        "sha256": "5a26577a0b66b0017f4101d757b631d1a28469889ff1b561ff70907560c08ed1"
+      },
+      {
+        "path": "data/processed/chunks/2023 APTA, Plantar Fasciitis.chunks.json",
+        "bytes": 1973377,
+        "sha256": "ddd458a0dc3c599ba6d6f7137208d816a8c87dcf6d9c2969622b97b9f985e547"
+      },
+      {
+        "path": "data/processed/chunks/2023 APTA,Hip Pain.chunks.json",
+        "bytes": 3871671,
+        "sha256": "a35df7e4b00ee90e0d17a3e14c2b72216e3df8dfebd2ae81f6aa512b04403b9d"
+      },
+      {
+        "path": "data/processed/chunks/2023 ASPETAR, ACL reconstruction.chunks.json",
+        "bytes": 1079947,
+        "sha256": "0ce0308ce26624e745c61c6f6d1ea5158838835db0970a978ff2f74da81d4e8a"
+      },
+      {
+        "path": "data/processed/chunks/2023 ASPETAR, ACL reconstruction.tables.json",
+        "bytes": 3301,
+        "sha256": "3736d635a11de8eb86b45b2961903bcb7a2de3bdf4db1a796509d19489c450f9"
+      },
+      {
+        "path": "data/processed/chunks/2023 IWGDF foot ulcers in persons with diabetes.chunks.json",
+        "bytes": 1166273,
+        "sha256": "b535e9dc17aa6bb87399c96d0d25ecfc139fa71b19c1f055ad4191e719bd86a6"
+      },
+      {
+        "path": "data/processed/chunks/2023 IWGDF foot ulcers in persons with diabetes.tables.json",
+        "bytes": 36556,
+        "sha256": "1b18da7d7f20ba09a82304b58f88d3ef1306128772530410aa7a60946abafa99"
+      },
+      {
+        "path": "data/processed/chunks/2023 WHO Neurological conditions.chunks.json",
+        "bytes": 4677319,
+        "sha256": "81002b24134c85275108e8f19446621c27740369ae6c24b91a6f665455ccf4cd"
+      },
+      {
+        "path": "data/processed/chunks/2023 WHO Neurological conditions.tables.json",
+        "bytes": 51539,
+        "sha256": "a0f2cc7172b0741883f3079e0e205983de518e48e3381b14242c255ae511d3ec"
+      },
+      {
+        "path": "data/processed/chunks/2023 WHO, Cardiopulmonary conditions_.chunks.json",
+        "bytes": 899039,
+        "sha256": "3ad86d309b724ed28611b3b5662cc3e1425c77074a4bb1c59bf4bfc0df0f1a3d"
+      },
+      {
+        "path": "data/processed/chunks/2023 WHO, Cardiopulmonary conditions_.tables.json",
+        "bytes": 2159,
+        "sha256": "051f478028f2a6436b1911c508b61bde1bdc69c9873967ec0f918abfef95ad9d"
+      },
+      {
+        "path": "data/processed/chunks/2023 WHO,Musculoskeletal conditions.chunks.json",
+        "bytes": 2399021,
+        "sha256": "92e67477764573161ddf852e478e8a8e54cafb008e0533b4d5d0bee3c3b5aa2b"
+      },
+      {
+        "path": "data/processed/chunks/2023 WHO,Musculoskeletal conditions.tables.json",
+        "bytes": 13567,
+        "sha256": "cb110354d9f9545c209726807d02b54c6d16c165d41276c35c2a5015eda2df02"
+      },
+      {
+        "path": "data/processed/chunks/2024 APTA, Distal Radius Fracture  Rehabilitation.chunks.json",
+        "bytes": 4944306,
+        "sha256": "72817b4d0613479f8312f17871fed812c4c2d5f2d6d4ad0dd6d24cd3e686b489"
+      },
+      {
+        "path": "data/processed/chunks/2024 APTA, Telerehabilitation in Physical Therapist.chunks.json",
+        "bytes": 2472963,
+        "sha256": "7bbde511fe9dba56fed7b1c9f13bb8c28e96d37a70b2331e440bf5e8f265445b"
+      },
+      {
+        "path": "data/processed/chunks/2024 APTA,Achilles Tendinopathy.chunks.json",
+        "bytes": 1655243,
+        "sha256": "82eddac51a5921e14fa03f1044c83c308cf5d18255c0629def9d2c499b89f7d9"
+      },
+      {
+        "path": "data/processed/chunks/2024 APTA,Achilles Tendinopathy.tables.json",
+        "bytes": 3443,
+        "sha256": "4ace3f420fd3afd62ad55f5a782d43adb6f432683165e11d7e751d4dbce04329"
+      },
+      {
+        "path": "data/processed/chunks/2024 BESS_BOA, arthroscopic shoulder stabilisation surgery.chunks.json",
+        "bytes": 474017,
+        "sha256": "3a6e62d0e315cb8282982ee80ad743e36d509ddcd999d12f4524bf453f4b4b1b"
+      },
+      {
+        "path": "data/processed/chunks/2024 VA_DoD, STROKE REHABILITATION.chunks.json",
+        "bytes": 7175460,
+        "sha256": "8f2f6f554b15e8cfa47157994fad546cc00ae2b1b7bcc534d7074225e9ce2b20"
+      },
+      {
+        "path": "data/processed/chunks/2024 VA_DoD, STROKE REHABILITATION.tables.json",
+        "bytes": 86517,
+        "sha256": "4fd9c5e10ec72b7d1c9578ed5e204e9a5d970bfc984b67ee61a857f1bf94c762"
+      },
+      {
+        "path": "data/processed/chunks/2024 VA_DOD,LOWER LIMB AMPUTATION.chunks.json",
+        "bytes": 4003426,
+        "sha256": "0b08419e935d9c817062534cf696b5855e8d35f9b94f3ed3f59ef49b35d757b7"
+      },
+      {
+        "path": "data/processed/chunks/2024 VA_DOD,LOWER LIMB AMPUTATION.tables.json",
+        "bytes": 116860,
+        "sha256": "b4ba8bddcbc0423afb675da0a394a8fbf4b85db6efb153c3accee9e02d1aff49"
+      },
+      {
+        "path": "data/processed/chunks/2025  Improve Function in  Lung Cancer.chunks.json",
+        "bytes": 1749950,
+        "sha256": "f276f951ba97c076d79a4dc583dbe0b30f20b6a211664f14e85dfae3b2e1ad90"
+      },
+      {
+        "path": "data/processed/chunks/2025 AAOS Rotator cuff.chunks.json",
+        "bytes": 1008391,
+        "sha256": "7acc3f668af1a7584e6e985b82be13b4041caba4d48f0bc4c244d4e332ca42cd"
+      },
+      {
+        "path": "data/processed/chunks/2025 APTA, Hip Pain and Mobility Deficits_.chunks.json",
+        "bytes": 1534243,
+        "sha256": "e65129daab3fa118bbd80f90be80dc127b28778ade43773de94caaa101008122"
+      },
+      {
+        "path": "data/processed/chunks/2025 APTA-Geriatrics,Management of Fall Risk.chunks.json",
+        "bytes": 3957724,
+        "sha256": "596d102a3f9e787080ed488f50b263118b02d85febf610f2c69747fec9e36842"
+      },
+      {
+        "path": "data/processed/chunks/2025 APTA-Geriatrics,Management of Fall Risk.tables.json",
+        "bytes": 81372,
+        "sha256": "42626a3ccd2062806a88d5279c5f441676715101190ef4dbee5f1007d45ba7e3"
+      },
+      {
+        "path": "data/processed/chunks/2025 EULAR,inflammatory arthritis and osteoarthritis.chunks.json",
+        "bytes": 2015002,
+        "sha256": "a67669101522e04029e0440d0a73f4bc94656642f3e4f4098ff3210c38d7f63b"
+      },
+      {
+        "path": "data/processed/chunks/2025 EULAR,inflammatory arthritis and osteoarthritis.tables.json",
+        "bytes": 1927,
+        "sha256": "294cd6f0cc1ca9b467d957632f2237adfe6adb0d5c4640ed3f1d95863db53a82"
+      },
+      {
+        "path": "data/processed/chunks/2025 European Respiratory Society,bronchiectasis.chunks.json",
+        "bytes": 7067057,
+        "sha256": "f77c27ebe42e48819d4d2013083ed768bc66239364d8917687533bc6484996b8"
+      },
+      {
+        "path": "data/processed/chunks/2025 European Respiratory Society,bronchiectasis.tables.json",
+        "bytes": 33914,
+        "sha256": "a1080ae35dbc1f91bc65cf3e11ea82bb124620ac80390d8b4a0fe4a3d95d3c03"
+      },
+      {
+        "path": "data/processed/chunks/2025 ISCOS,spinal cord injuries.chunks.json",
+        "bytes": 1941690,
+        "sha256": "3360252ab27b35dbc781a30adc7cf360f27bad88f2f6df40496498badc11784d"
+      },
+      {
+        "path": "data/processed/chunks/2025 ISCOS,spinal cord injuries.tables.json",
+        "bytes": 7309,
+        "sha256": "868780af11b6f5901bbd2005542aed6292f7ea0d6fe8da133a3dddf9f89b835d"
+      },
+      {
+        "path": "data/processed/chunks/2025 journal of orthopaedic & sports physical therapy,Rotator Cuff Tendinopathy.chunks.json",
+        "bytes": 2740094,
+        "sha256": "ec1af9ca7a0edff570b5b26456748fa1916207aeef2d3302196b63dbb5026093"
+      },
+      {
+        "path": "data/processed/chunks/2025 journal of orthopaedic & sports physical therapy,Rotator Cuff Tendinopathy.tables.json",
+        "bytes": 1747,
+        "sha256": "374ffbc1883e0acf5555581f93717a42375e71952669405ba7ef02f259eafa76"
+      },
+      {
+        "path": "data/processed/chunks/2025, European Stroke Organisation.chunks.json",
+        "bytes": 1574137,
+        "sha256": "c09642b3a7ba229b16a2700a21bc9cc582a0afb321abd974492816b3b14464b1"
+      },
+      {
+        "path": "data/processed/chunks/2025, European Stroke Organisation.tables.json",
+        "bytes": 3966,
+        "sha256": "3ea843293b5020c7a25815addfca37dd3878629ec6a4852877efd600cb11dcc9"
+      },
+      {
+        "path": "data/processed/chunks/2026 ADA, Diabetes Mellitus.chunks.json",
+        "bytes": 27942103,
+        "sha256": "ac5094476e2a12b0ee1942417683e10ce61658529d152155195c997fb8a6859f"
+      },
+      {
+        "path": "data/processed/chunks/2026 ADA, Diabetes Mellitus.tables.json",
+        "bytes": 354094,
+        "sha256": "481008dfeb200c6f87c70db478c120b462a64594a2fd0b32a2e8e745bd22fbe3"
+      },
+      {
+        "path": "data/processed/chunks/2026 AHA_ACC Cardiovascular-Kidney-Metabolic Syndrome.chunks.json",
+        "bytes": 8847668,
+        "sha256": "e10feb1c95031adc5e988a8b551c02bc7010d5bfefa3727f2a7a03afe3c6adfb"
+      },
+      {
+        "path": "data/processed/chunks/2026 AHA_ACC Cardiovascular-Kidney-Metabolic Syndrome.tables.json",
+        "bytes": 19441,
+        "sha256": "0853c094fb65da95407245c323d201a0ede0a1ce16301456303de606dae9acc9"
+      },
+      {
+        "path": "data/processed/chunks/2026 AHA_ASA,Adult Stroke Rehabilitation.chunks.json",
+        "bytes": 11294838,
+        "sha256": "d9eaad16d090e4bcea9d7b32b884ba1ffd50763c02e06be8f03d8588f1c93208"
+      },
+      {
+        "path": "data/processed/chunks/2026 AHA_ASA,Adult Stroke Rehabilitation.tables.json",
+        "bytes": 97705,
+        "sha256": "441c2d8a90cf430809b62ce9b5b97c2013cef51b4971a0947403c19dba4e832d"
+      },
+      {
+        "path": "data/processed/chunks/2026 APTA Children With Developmental Coordination Disorder.chunks.json",
+        "bytes": 2011173,
+        "sha256": "823df4d1fffb3c9001cdf2dc13e7a492dd16dc2d51e748c833480e3aa2fb89e1"
+      },
+      {
+        "path": "data/processed/chunks/2026 APTA Children With Developmental Coordination Disorder.tables.json",
+        "bytes": 18160,
+        "sha256": "72e78be2f01ebff638bd3a2baa42d70498551bc05444e803cc0e015ca5b5ad6e"
+      },
+      {
+        "path": "data/processed/chunks/2026 APTA Hand Pain and Sensory Deficits_.chunks.json",
+        "bytes": 2270089,
+        "sha256": "58d544b1349210448f49edcf011c1f51fd96a6eb2084012da138ab152b9656a8"
+      },
+      {
+        "path": "data/processed/chunks/2026 APTA,of total knee arthroplasty.chunks.json",
+        "bytes": 8844771,
+        "sha256": "36311879119d4c1456854abca87806563b82510667df6a8c078a7dde52cf87a9"
+      },
+      {
+        "path": "data/processed/chunks/2026 ESC Guidelines on cardiac rehabilitation_.chunks.json",
+        "bytes": 8586040,
+        "sha256": "823f21f2d01f153a456eacf3118721ed962bcfe8e66c87079c093468775b05ca"
+      },
+      {
+        "path": "data/processed/chunks/table_chunks.json",
+        "bytes": 1965312,
+        "sha256": "8fc3878c79c4833a430495a353df5dcc42c410819c8cc1255519538ad354f8f7"
+      }
+    ]
+  },
+  "crosswalk": {
+    "path": "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261212_v9",
+    "source_hashes": {
+      "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261212_v9/manifest.json": "5b927f3f57b6f3b3af2ae200c35bb2b2ee2302490a2b005532ddb29482789f64",
+      "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261212_v9/question_component_crosswalk.jsonl": "b339cbe9cdb54a808be4dc1f513c7b147aec9a868e3458027b2975061aa31bcf",
+      "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261212_v9/pilot_question_eligibility.csv": "f64060df6dcecdc606fbde9849876325e4c6969475acbd0af6b4130d40f71dd0",
+      "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261212_v9/question_crosswalk.jsonl": "935abc2d195a1818bcdd29baf7ebac0d1e8d74b1dbaed1e499c49b7068c6b2e5",
+      "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261212_v9/reviewed_candidate_chunk_crosswalk.jsonl": "a5c013250d5017200a421fd6fd75a29235391f97c37c6abd59327a33f4301a3d"
+    },
+    "counts": {
+      "required_evidence_components": 140,
+      "STRICT_GOLD": 6,
+      "ACCEPTABLE": 1,
+      "PARTIAL": 0,
+      "REJECTED": 0,
+      "UNRESOLVED": 133,
+      "fully_mapped_questions": 2,
+      "retrieval_eligible_questions": 1
+    },
+    "metric_eligible_questions": [
+      "FTR-009"
+    ],
+    "unique_required_strict_and_acceptable_chunk_ids": [
+      "4eef687074348ec0700f5fbc",
+      "61d9683f478b91e26d738c7e"
+    ],
+    "unique_gold_ids_missing_from_current_13894_corpus": [],
+    "ftr_009_primary_strict_gold_ids": [
+      "61d9683f478b91e26d738c7e"
+    ],
+    "ftr_009_primary_gold_ids_present": true,
+    "independent_expert_adjudication": false
+  },
+  "model_plan": {
+    "repository": "https://github.com/jaredpalmer/kev.git",
+    "repository_release_tag": "kev-1.0",
+    "repository_release_commit": "6b719c3c3f367295f6ef336f4f751cf5ff970abc",
+    "model": "jaredpalmer/kev-0.8b@9a45d25e",
+    "base_model": "Qwen/Qwen3.5-0.8B-Base@dc7cdfe2",
+    "checkpoint_archive_bytes": 45813161,
+    "base_model_weights_bytes": 1746942600,
+    "api_method": "POST",
+    "api_path": "/v1/systemone",
+    "state_format": "one question plus one candidate passage",
+    "dimensions_per_request": 4,
+    "expected_total_requests": 1500,
+    "checkpoint_normalization": "expected_score_index / 4; retain response probabilities and legend; do not interpret as Jev-calibrated probability",
+    "timeout_seconds": 120,
+    "retries": 3,
+    "device": "auto"
+  },
+  "execution": {
+    "dense_index_built": false,
+    "smoke_test_passed": false,
+    "full_run_started": false
+  },
+  "experiment_config_sha256": "464cb930e960bd86347c29e2915a166cb0fa3f8a6a29369c286ba412488bfaec",
+  "colab_config_sha256": "823d5e6dc1a438671b11d66781375fa9ca52560b88caa5788a7a9c5032f418d5"
+}

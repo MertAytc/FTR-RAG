@@ -1,0 +1,189 @@
+{
+  "schema_version": "ftr-kev-75-v1",
+  "experiment": "Kev E3 candidate reranking pilot",
+  "method_note": "New application based on the Jev pilot role; not a one-to-one replication. Kev is a local decision model and not a free-text answer generator.",
+  "repository": {
+    "url": "https://github.com/MertAytc/FTR-RAG.git",
+    "branch": "codex/ftr-kev-75-experiment",
+    "base_commit": "f6993b6364b03c92ab5e4dbe695206c6145b50ef",
+    "baseline_reference_branch": "last_version_main",
+    "baseline_reference_commit": "cee448f4a3dc67fec4724b7dbafe250afc74c92c",
+    "authorization_branch": "codex/ftr-kev-colab-authorization",
+    "authorization_commit": "f6993b6364b03c92ab5e4dbe695206c6145b50ef"
+  },
+  "authorization": {
+    "provider": "Google-hosted Colab",
+    "owner_authorized": true,
+    "scope": "Process FTR-001–FTR-075 benchmark questions and guideline-derived passages in Google-hosted Colab for this Kev reranking pilot only.",
+    "kaggle_authorized": false,
+    "public_redistribution_authorized": false,
+    "other_experiments_authorized": false,
+    "external_llm_or_api_for_question_or_passage": false
+  },
+  "data": {
+    "split": {
+      "name": "development",
+      "path": "data/benchmarks/expert_150_20261211/splits/development_001_075.json",
+      "sha256": "07aa83676e236d5cccb6f61d615e7f8c770c3bb0967c3bef034101847e3a9e72",
+      "count": 75,
+      "first_id": "FTR-001",
+      "last_id": "FTR-075",
+      "ordered_ids_required": true
+    },
+    "corpus": {
+      "path": "data/processed/chunks",
+      "file_count": 86,
+      "chunk_count": 13894,
+      "bytes": 219015193,
+      "combined_sha256": "4eb569e5e1ea6ad40c00acf1794d740d0e039b4919a25c75e7bd36ec53731419",
+      "hash_method": "sorted relative POSIX filename UTF-8 + NUL + raw per-file SHA-256 digest bytes, then SHA-256",
+      "same_as_13895_workbook_metadata_snapshot": false,
+      "duplicates": 0
+    },
+    "crosswalk": {
+      "path": "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261212_v9/manifest.json",
+      "manifest_sha256": "5b927f3f57b6f3b3af2ae200c35bb2b2ee2302490a2b005532ddb29482789f64",
+      "component_crosswalk_sha256": "b339cbe9cdb54a808be4dc1f513c7b147aec9a868e3458027b2975061aa31bcf",
+      "eligibility_sha256": "f64060df6dcecdc606fbde9849876325e4c6969475acbd0af6b4130d40f71dd0",
+      "components": 140,
+      "strict_gold_components": 6,
+      "acceptable_components": 1,
+      "partial_components": 0,
+      "rejected_components": 0,
+      "unresolved_components": 133,
+      "fully_mapped_questions": 2,
+      "retrieval_metric_eligible_questions": ["FTR-009"],
+      "ftr_009_unique_strict_gold_chunk_ids": ["61d9683f478b91e26d738c7e"],
+      "all_unique_strict_and_acceptable_chunk_ids_present_in_current_corpus": true,
+      "independent_expert_adjudication": false
+    }
+  },
+  "runtime": {
+    "provider": "Google Colab free runtime",
+    "paid_gpu_or_api": false,
+    "python_required_by_kev": ["3.12", "3.13"],
+    "python_runtime_version_must_be_checked": true,
+    "remote_runtime_model_calls": false,
+    "ollama_bind_host": "127.0.0.1",
+    "ollama_port": 11434,
+    "kev_bind_host": "127.0.0.1",
+    "kev_port": 8008
+  },
+  "retrieval": {
+    "dense_model": "qwen3-embedding:0.6b",
+    "dense_model_provider": "local Ollama in the Colab runtime",
+    "dense_index_directory": "/content/ftr_kev_75/dense_index",
+    "collection_name": "ftr_kev_75_qwen3_embedding_20261212",
+    "bm25": {
+      "implementation": "src.retrieval.bm25_retriever.BM25Retriever",
+      "k1": 1.5,
+      "b": 0.75,
+      "use_stemming": true,
+      "title_repeat": 0,
+      "indexed_text": "chunk text only",
+      "metadata_role": "section/subsection can classify reference chunks and apply the configured reference penalty"
+    },
+    "rrf": {
+      "dense_top_n": 40,
+      "bm25_top_n": 40,
+      "rrf_k": 60,
+      "dense_weight": 1.0,
+      "bm25_weight": 0.85,
+      "bm25_apply_reference_penalty": true,
+      "reference_penalty": 0.25,
+      "rrf_quality_penalty": true,
+      "candidate_count": 20
+    },
+    "metadata_mode": {
+      "value": "not_applicable_to_this_experiment",
+      "reason": "metadata_mode=all belongs to the separate Bidirectional RAG A–F/Kaggle memory protocol; this experiment uses the current BM25Retriever as implemented and has no memory arm."
+    }
+  },
+  "kev": {
+    "repository": "https://github.com/jaredpalmer/kev.git",
+    "repository_release_tag": "kev-1.0",
+    "repository_release_commit": "6b719c3c3f367295f6ef336f4f751cf5ff970abc",
+    "model": "jaredpalmer/kev-0.8b@9a45d25e",
+    "base_model": "Qwen/Qwen3.5-0.8B-Base@dc7cdfe2",
+    "checkpoint_archive_bytes": 45813161,
+    "base_model_weights_bytes": 1746942600,
+    "api_method": "POST",
+    "api_path": "/v1/systemone",
+    "state_format": "one question plus one candidate passage",
+    "dimensions_per_request": 4,
+    "expected_total_requests": 1500,
+    "checkpoint_normalization": "expected_score_index / 4; retain response probabilities and legend; do not interpret as Jev-calibrated probability",
+    "timeout_seconds": 120,
+    "retries": 3,
+    "device": "auto"
+  },
+  "rubric": {
+    "weighting": {"R": 0.25, "E": 0.4, "S": 0.2, "U": 0.15},
+    "e3_formula": "0.25*R + 0.40*E + 0.20*S + 0.15*U",
+    "score_indices": [0, 1, 2, 3, 4],
+    "normalization_divisor": 4,
+    "dimensions": {
+      "R": {
+        "name": "Clinical relevance",
+        "instructions": "How directly is this passage clinically relevant to the question? Judge topic and clinical intent, not whether it merely shares a broad subject.",
+        "levels": [
+          "0 — Unrelated: does not address the clinical topic or intent of the question.",
+          "1 — Barely related: shares only a broad clinical area; the passage does not meaningfully address the question.",
+          "2 — Partly relevant: addresses a related condition or issue, but only part of the question's clinical intent.",
+          "3 — Strongly relevant: directly addresses the main clinical issue asked, with minor gaps.",
+          "4 — Directly relevant: squarely addresses the question's specific clinical issue and intent."
+        ]
+      },
+      "E": {
+        "name": "Evidence support",
+        "instructions": "How strongly does the passage itself support an answer to the question? Consider directness, clarity, and whether it contradicts the answer implied by the question.",
+        "levels": [
+          "0 — No support or contradiction: provides no answer evidence or directly contradicts the relevant claim.",
+          "1 — Very weak: only hints at an answer; support is vague, incidental, or largely indirect.",
+          "2 — Partial: supports part of an answer but leaves a material claim unanswered or uncertain.",
+          "3 — Strong: clearly supports the main answer, with a qualification or limited evidence gap.",
+          "4 — Direct and strong: explicitly and clearly supports the answer without a material contradiction."
+        ]
+      },
+      "S": {
+        "name": "Specificity and clinical fit",
+        "instructions": "How well do the population, intervention, comparator or context, and clinical condition described in the passage fit the question's important details? Ignore details the question does not require.",
+        "levels": [
+          "0 — Mismatch: important population, intervention, or condition conflicts with the question.",
+          "1 — Poor fit: one or more major clinical details differ; applicability is doubtful.",
+          "2 — Partial fit: the broad population or intervention aligns, but an important detail is missing or differs.",
+          "3 — Good fit: the important clinical details align, with only a minor omission or qualification.",
+          "4 — Exact fit: the passage matches the question's important population, intervention, and clinical conditions."
+        ]
+      },
+      "U": {
+        "name": "Evidence contribution and sufficiency",
+        "instructions": "How much useful evidence does this single passage contribute toward answering the question, either by itself or as a complementary piece of evidence? Judge only this candidate; do not assume access to other passages.",
+        "levels": [
+          "0 — No contribution: adds no usable evidence toward the answer.",
+          "1 — Minimal: offers a peripheral fact with little practical value for answering the question.",
+          "2 — Partial contribution: supplies one relevant fact but requires substantial complementary evidence.",
+          "3 — Substantial: supplies an important answer component; a small qualification or complementary fact may still be needed.",
+          "4 — Sufficient: this passage alone provides enough relevant evidence for the answer requested."
+        ]
+      }
+    }
+  },
+  "outputs": {
+    "run_directory_pattern": "outputs/ftr_kev_75_YYYYMMDD",
+    "raw_scores": "raw_scores.jsonl",
+    "rankings": "question_rankings.csv",
+    "metrics": "metrics.json",
+    "run_config": "run_config.json",
+    "report": "report.md",
+    "human_review": "human_review_blinded.csv",
+    "raw_scores_include_question_or_passage_text": false
+  },
+  "execution": {
+    "implementation_reviewed": false,
+    "runtime_model_ids_frozen": false,
+    "dense_index_built": false,
+    "smoke_test_passed": false,
+    "batch_execution_enabled": false
+  }
+}
