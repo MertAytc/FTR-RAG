@@ -42,11 +42,9 @@ def load_config(path: Path = CONFIG_PATH) -> dict[str, Any]:
 
 
 def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as stream:
-        for block in iter(lambda: stream.read(1024 * 1024), b""):
-            h.update(block)
-    return h.hexdigest()
+    # Git may check out JSON/CSV/JSONL with CRLF on Windows and LF on Linux.
+    # Hash canonical LF bytes so the frozen input hashes remain portable.
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def corpus_inventory(repo_root: Path, rel_path: str) -> tuple[list[dict[str, Any]], str, set[str], int, int]:
@@ -58,7 +56,7 @@ def corpus_inventory(repo_root: Path, rel_path: str) -> tuple[list[dict[str, Any
     record_count = 0
     byte_count = 0
     for path in files:
-        data = path.read_bytes()
+        data = path.read_bytes().replace(b"\r\n", b"\n")
         digest = hashlib.sha256(data).hexdigest()
         rel = path.relative_to(repo_root).as_posix()
         combined.update(rel.encode("utf-8"))

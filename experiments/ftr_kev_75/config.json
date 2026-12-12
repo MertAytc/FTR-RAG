@@ -24,7 +24,7 @@
     "split": {
       "name": "development",
       "path": "data/benchmarks/expert_150_20261211/splits/development_001_075.json",
-      "sha256": "07aa83676e236d5cccb6f61d615e7f8c770c3bb0967c3bef034101847e3a9e72",
+      "sha256": "8f5222b43240ab2166fd3b0e929934e75a5cf0b16fbf4988b28abdc341b93f81",
       "count": 75,
       "first_id": "FTR-001",
       "last_id": "FTR-075",
@@ -34,17 +34,17 @@
       "path": "data/processed/chunks",
       "file_count": 86,
       "chunk_count": 13894,
-      "bytes": 219015193,
-      "combined_sha256": "4eb569e5e1ea6ad40c00acf1794d740d0e039b4919a25c75e7bd36ec53731419",
+      "bytes": 211941845,
+      "combined_sha256": "60c4a4af67f8205b3c14379a011179dd35fb06a5eec4613c54d5b5257d5fbb76",
       "hash_method": "sorted relative POSIX filename UTF-8 + NUL + raw per-file SHA-256 digest bytes, then SHA-256",
       "same_as_13895_workbook_metadata_snapshot": false,
       "duplicates": 0
     },
     "crosswalk": {
       "path": "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261212_v9/manifest.json",
-      "manifest_sha256": "5b927f3f57b6f3b3af2ae200c35bb2b2ee2302490a2b005532ddb29482789f64",
-      "component_crosswalk_sha256": "b339cbe9cdb54a808be4dc1f513c7b147aec9a868e3458027b2975061aa31bcf",
-      "eligibility_sha256": "f64060df6dcecdc606fbde9849876325e4c6969475acbd0af6b4130d40f71dd0",
+      "manifest_sha256": "6ac393f31d763fb41e589039e49c4e5871e6c8fe9a3fcf473d45d430096c05ba",
+      "component_crosswalk_sha256": "076dc7e8f4b39fa71785e0c633107a0d808c41f98bf642f0c68adf6446de07bd",
+      "eligibility_sha256": "1e833150c60d1c2ad4b59d41cdd3b091bdc1b0cd0d67c9b4068f854ec9ab482e",
       "components": 140,
       "strict_gold_components": 6,
       "acceptable_components": 1,
@@ -52,8 +52,12 @@
       "rejected_components": 0,
       "unresolved_components": 133,
       "fully_mapped_questions": 2,
-      "retrieval_metric_eligible_questions": ["FTR-009"],
-      "ftr_009_unique_strict_gold_chunk_ids": ["61d9683f478b91e26d738c7e"],
+      "retrieval_metric_eligible_questions": [
+        "FTR-009"
+      ],
+      "ftr_009_unique_strict_gold_chunk_ids": [
+        "61d9683f478b91e26d738c7e"
+      ],
       "all_unique_strict_and_acceptable_chunk_ids_present_in_current_corpus": true,
       "independent_expert_adjudication": false
     }
@@ -61,7 +65,10 @@
   "runtime": {
     "provider": "Google Colab free runtime",
     "paid_gpu_or_api": false,
-    "python_required_by_kev": ["3.12", "3.13"],
+    "python_required_by_kev": [
+      "3.12",
+      "3.13"
+    ],
     "python_runtime_version_must_be_checked": true,
     "remote_runtime_model_calls": false,
     "ollama_bind_host": "127.0.0.1",
@@ -118,9 +125,20 @@
     "device": "auto"
   },
   "rubric": {
-    "weighting": {"R": 0.25, "E": 0.4, "S": 0.2, "U": 0.15},
+    "weighting": {
+      "R": 0.25,
+      "E": 0.4,
+      "S": 0.2,
+      "U": 0.15
+    },
     "e3_formula": "0.25*R + 0.40*E + 0.20*S + 0.15*U",
-    "score_indices": [0, 1, 2, 3, 4],
+    "score_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
     "normalization_divisor": 4,
     "dimensions": {
       "R": {
