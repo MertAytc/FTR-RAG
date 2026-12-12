@@ -1,0 +1,52 @@
+{
+  "sources": [
+    {
+      "source": "C:\\Users\\merta\\OneDrive\\Masaüstü\\FTR RAG YENİ  150 SORU\\FTR_RAG 150 Questions full.xlsx",
+      "copy": "C:\\Users\\merta\\FTR-RAG\\data\\benchmarks\\expert_150_20261211\\english\\FTR_RAG 150 Questions full.xlsx",
+      "sha256": "ee90561e67e8e68432f1b0f8c0eac5f0352865b27fdf8cb4c6c5ebe8e1b8e3dd"
+    },
+    {
+      "source": "C:\\Users\\merta\\OneDrive\\Masaüstü\\FTR RAG YENİ  150 SORU\\FTR_RAG 150 soru Türkçe.xlsx",
+      "copy": "C:\\Users\\merta\\FTR-RAG\\data\\benchmarks\\expert_150_20261211\\turkish_optional\\FTR_RAG 150 soru Türkçe.xlsx",
+      "sha256": "b481d7d322495ca428958575687bbb8550cf5c4b41233a2584298e7d648c8edc"
+    },
+    {
+      "source": "C:\\Users\\merta\\OneDrive\\Masaüstü\\FTR RAG YENİ  150 SORU\\guideline_metadata_workbook_.xlsx",
+      "copy": "C:\\Users\\merta\\FTR-RAG\\data\\benchmarks\\expert_150_20261211\\guideline_metadata\\guideline_metadata_workbook_.xlsx",
+      "sha256": "e0e443417bf4fe50b66502826b2ad695a728c194ce447c9c2dc1347147be8727"
+    }
+  ],
+  "english_count": 150,
+  "turkish_role": "optional Turkish query experiments; excluded from English dataset",
+  "metadata": {
+    "records": 52,
+    "chunks_verified": 13895,
+    "field_mismatches": 0,
+    "existing_workbook_byte_identical": true
+  },
+  "merge_status": "completed: existing first 50 plus new 150; previous last 50 separately archived",
+  "gold_chunk_status": "new questions require mapping; no chunk IDs inferred",
+  "experiment_splits": "not assigned",
+  "active_question_count": 200,
+  "archived_question_count": 50,
+  "active_benchmark": "C:\\Users\\merta\\FTR-RAG\\data\\benchmarks\\expert_150_20261211\\questions_200_en.json",
+  "historical_benchmarks": "preserved unchanged for reproducibility",
+  "splits": [
+    {
+      "name": "development",
+      "range": "FTR-001–FTR-075",
+      "count": 75
+    },
+    {
+      "name": "validation",
+      "range": "FTR-076–FTR-150",
+      "count": 75
+    },
+    {
+      "name": "test",
+      "range": "FTR-151–FTR-200",
+      "count": 50
+    }
+  ],
+  "protocol_basis": "TÜBİTAK v7 50/75/75 split scaled to requested 200 items; user specified sequential 75/75/50"
+}
