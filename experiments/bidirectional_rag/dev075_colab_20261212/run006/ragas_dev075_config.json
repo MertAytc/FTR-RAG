@@ -1,0 +1,37 @@
+{
+  "run_id": "20261213T1435_colab_dev075_ragas_gpt6_luna_001",
+  "scope": "FTR-001-FTR-075 development only; A/B/C/E; validation and test excluded",
+  "ragas_version": "0.4.4",
+  "judge_model": "gpt-6-luna",
+  "judge_reasoning_effort": "none",
+  "judge_api": "OpenAI Chat Completions via RAGAS Instructor adapter; GPT-6 Luna reasoning_effort=none",
+  "temperature": 0.0,
+  "seed": 20261212,
+  "embedding_model": "text-embedding-3-small",
+  "metrics": [
+    "faithfulness",
+    "answer_relevancy",
+    "answer_correctness"
+  ],
+  "answer_relevancy_strictness": 3,
+  "default_ragas_prompts": true,
+  "metric_prompt_capture_required": true,
+  "condition_labels_hidden_from_judge": true,
+  "canonical_and_derived_memory_contexts_kept_separate": true,
+  "missing_inputs": "Log per question/condition/metric; do not silently drop rows",
+  "repeatability": {
+    "same_sample_second_scoring": true,
+    "question_count": 10,
+    "all_conditions": true,
+    "sample_seed": 20261212
+  },
+  "human_evaluation": "Not currently available; report absence explicitly",
+  "non_ragas_fields": [
+    "citation accuracy",
+    "clinical safety",
+    "required abstain behavior"
+  ],
+  "api_key_source": "Colab Secrets only; never log, serialize, or commit the value",
+  "publication_policy": "No raw answers, contexts, guidelines, API keys, or full text on GitHub",
+  "generation_run_id": "20261212T1645_colab_dev075_generation_006_resume"
+}
