@@ -6,6 +6,7 @@ This run scores the existing FTR-001–FTR-075 A/B/C/E generation outputs. It do
 
 - `run_config.json`: model, metrics, input scope, repeatability, and output paths.
 - Driver: [`../run006/run_dev075_ragas.py`](../run006/run_dev075_ragas.py), with the `FTR_RAGAS_JUDGE_BACKEND=ollama` configuration.
+- `validate_ragas_outputs.py`: checks full 300-row coverage, metadata, errors, repeatability, and paired summaries after the run is downloaded.
 - Live Colab output: `/content/ftr-rag/runs/20261213T1630_colab_dev075_ragas_mistral_nemo_full002/ragas/`.
 
 The run is resumable from its append-only per-question-condition score file if the Colab runtime expires. Do not count smoke folders as experiment scores. The report must distinguish all-75 development quality comparisons from strict-gold analyses: only FTR-009 currently qualifies for strict-only and strict-plus-acceptable complete-gold scope (n=1), which is too small for inferential or generalizable conclusions.
