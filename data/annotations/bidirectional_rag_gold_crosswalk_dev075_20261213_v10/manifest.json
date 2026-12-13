@@ -26,23 +26,33 @@
   "generated_artifacts": {
     "all_candidate_chunk_labels.csv": {
       "path": "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261213_v10/all_candidate_chunk_labels.csv",
-      "sha256": "21cd6894ad0b0d27aa2e4b8578d5ab61baa14b800c591ecb685d64ade3db4f29"
+      "sha256": "a1304c58faeedcd8e0563cce13cd4b800463bc364b0385b4066893f8506765c4",
+      "working_tree_sha256": "21cd6894ad0b0d27aa2e4b8578d5ab61baa14b800c591ecb685d64ade3db4f29",
+      "hash_basis": "committed Git blob bytes (SHA-256)"
     },
     "gold_chunk_labels.csv": {
       "path": "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261213_v10/gold_chunk_labels.csv",
-      "sha256": "aaa27b34862d822f1d31a244da8a7ecb378047b9e5688bb51d0ca2b40f9d7c44"
+      "sha256": "114e1828b0c25f6e0974074933b75907823ae74ea8d343bad9578db9cbc04127",
+      "working_tree_sha256": "aaa27b34862d822f1d31a244da8a7ecb378047b9e5688bb51d0ca2b40f9d7c44",
+      "hash_basis": "committed Git blob bytes (SHA-256)"
     },
     "summary.json": {
       "path": "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261213_v10/summary.json",
-      "sha256": "d40c453c819be8f2c88a4d454ef2ce657feac931347324839d6203aa9a55b205"
+      "sha256": "a31f07c173a26d01a1fc1ee87de537366c0d2a2cceaf023c67ab733187d2c486",
+      "working_tree_sha256": "d40c453c819be8f2c88a4d454ef2ce657feac931347324839d6203aa9a55b205",
+      "hash_basis": "committed Git blob bytes (SHA-256)"
     },
     "README.md": {
       "path": "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261213_v10/README.md",
-      "sha256": "6317e29364f03f2b0e0f206a495e2b251652b5ffb3966aad4816892ee9c37f16"
+      "sha256": "61138b6b2255d11217305d1f36c66e0c1feed379b99f403123acf40d4aaa3479",
+      "working_tree_sha256": "6317e29364f03f2b0e0f206a495e2b251652b5ffb3966aad4816892ee9c37f16",
+      "hash_basis": "committed Git blob bytes (SHA-256)"
     },
     "apply_existing_gold_labels.py": {
       "path": "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261213_v10/apply_existing_gold_labels.py",
-      "sha256": "16cd3ccde130f3e96e27270b04ffbe08a1b408796708a3b38bd7b2e4d4d1aeca"
+      "sha256": "16cd3ccde130f3e96e27270b04ffbe08a1b408796708a3b38bd7b2e4d4d1aeca",
+      "working_tree_sha256": "16cd3ccde130f3e96e27270b04ffbe08a1b408796708a3b38bd7b2e4d4d1aeca",
+      "hash_basis": "committed Git blob bytes (SHA-256)"
     }
   },
   "limitations": [
