@@ -151,16 +151,38 @@ def build_inputs() -> tuple[list[dict[str, Any]], dict[str, Any]]:
 def serializable_prompts(metrics: dict[str, Any]) -> dict[str, Any]:
     result = {}
     for name, metric in metrics.items():
+        # RAGAS 0.4 collection metrics expose BasePrompt objects as attributes
+        # (for example, Faithfulness.statement_generator_prompt), not through
+        # get_prompts(). Keep compatibility with versions that do provide it.
         getter = getattr(metric, "get_prompts", None)
-        if getter is None:
-            raise RuntimeError(f"RAGAS metric {name} does not expose get_prompts(); cannot freeze judge prompt")
-        prompts = getter()
+        if callable(getter):
+            prompts = getter()
+        else:
+            prompts = {
+                attribute_name: value
+                for attribute_name, value in vars(metric).items()
+                if callable(getattr(value, "to_string", None))
+            }
+        if not prompts:
+            prompt_attributes = sorted(
+                attribute_name
+                for attribute_name in dir(metric)
+                if "prompt" in attribute_name.lower()
+            )
+            raise RuntimeError(
+                f"RAGAS metric {name} exposes no serializable prompt objects; "
+                f"prompt-like attributes={prompt_attributes}"
+            )
         result[name] = {}
         for prompt_name, prompt in prompts.items():
             if hasattr(prompt, "model_dump"):
                 payload = prompt.model_dump(mode="json")
             elif hasattr(prompt, "dict"):
                 payload = prompt.dict()
+            elif hasattr(prompt, "__dataclass_fields__"):
+                from dataclasses import asdict
+
+                payload = asdict(prompt)
             else:
                 payload = str(prompt)
             result[name][prompt_name] = payload
