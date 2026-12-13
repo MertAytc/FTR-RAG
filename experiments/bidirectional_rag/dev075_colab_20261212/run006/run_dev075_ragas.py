@@ -12,14 +12,16 @@ from typing import Any
 
 
 ROOT = Path("/content/ftr-rag") if Path("/content/ftr-rag").exists() else Path(__file__).resolve().parents[4]
-RUN_ID = "20261213T1435_colab_dev075_ragas_gpt6_luna_001"
+RUN_ID = os.environ.get("FTR_RAGAS_RUN_ID", "20261213T1435_colab_dev075_ragas_gpt6_luna_001")
 RUN_DIR = Path(os.environ.get("FTR_RUN_DIR", f"/content/ftr-rag/runs/{RUN_ID}"))
 OUTPUT_DIR = Path(os.environ.get("FTR_RAGAS_DIR", str(RUN_DIR / "ragas")))
 REFERENCE_PATH = ROOT / "data/benchmarks/expert_150_20261211/evaluation_only/expert_references_dev075.jsonl"
 CROSSWALK_PATH = ROOT / "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261212_v9/question_component_crosswalk.jsonl"
-JUDGE_MODEL = "gpt-6-luna"
+JUDGE_BACKEND = os.environ.get("FTR_RAGAS_JUDGE_BACKEND", "openai").lower()
+JUDGE_MODEL = os.environ.get("FTR_RAGAS_JUDGE_MODEL", "gpt-6-luna")
 JUDGE_REASONING_EFFORT = "none"
-EMBEDDING_MODEL = "text-embedding-3-small"
+EMBEDDING_MODEL = os.environ.get("FTR_RAGAS_EMBEDDING_MODEL", "text-embedding-3-small")
+LOCAL_JUDGE_BASE_URL = os.environ.get("FTR_RAGAS_LOCAL_BASE_URL", "http://127.0.0.1:11434/v1")
 RAGAS_VERSION = "0.4.4"
 SEED = 20261212
 TEMPERATURE = 0.0
@@ -264,18 +266,8 @@ def summarize_scores(scored: dict[str, dict[str, Any]], prepared: list[dict[str,
 
 
 async def main_async() -> None:
-    api_key = os.environ.get("OPENAI_API_KEY")
-    if not api_key:
-        try:
-            from google.colab import userdata
-            api_key = userdata.get("OPENAI_API_KEY")
-        except Exception as exc:
-            raise RuntimeError("OPENAI_API_KEY must be available from Colab Secrets or the active Colab kernel environment; no local credential fallback is allowed.") from exc
-    if not api_key:
-        raise RuntimeError("Colab Secret OPENAI_API_KEY is missing or empty.")
     from openai import AsyncOpenAI
     from ragas import __version__ as actual_ragas_version
-    from ragas.embeddings.base import embedding_factory
     from ragas.llms import llm_factory
     from ragas.metrics.collections import AnswerCorrectness, AnswerRelevancy, Faithfulness
 
@@ -285,17 +277,41 @@ async def main_async() -> None:
     prepared, input_summary = build_inputs()
     inputs_path = OUTPUT_DIR / "ragas_inputs_dev075.jsonl"
     inputs_path.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in prepared), encoding="utf-8")
-    client = AsyncOpenAI(api_key=api_key, max_retries=2, timeout=120.0)
-    del api_key
-    llm = llm_factory(
-        JUDGE_MODEL,
-        client=client,
-        reasoning_effort=JUDGE_REASONING_EFFORT,
-        temperature=TEMPERATURE,
-        seed=SEED,
-        max_tokens=2048,
-    )
-    embeddings = embedding_factory("openai", model=EMBEDDING_MODEL, client=client)
+    if JUDGE_BACKEND == "ollama":
+        from ragas.embeddings import HuggingFaceEmbeddings
+
+        client = AsyncOpenAI(api_key="local-no-key", base_url=LOCAL_JUDGE_BASE_URL, max_retries=0, timeout=600.0)
+        llm = llm_factory(JUDGE_MODEL, client=client, temperature=TEMPERATURE, seed=SEED, max_tokens=2048)
+        embeddings = HuggingFaceEmbeddings(model=EMBEDDING_MODEL, device="cpu")
+        api_key_source = "not used; local Ollama endpoint on Colab loopback"
+        judge_api = f"Ollama OpenAI-compatible API at {LOCAL_JUDGE_BASE_URL}"
+    elif JUDGE_BACKEND == "openai":
+        api_key = os.environ.get("OPENAI_API_KEY")
+        if not api_key:
+            try:
+                from google.colab import userdata
+                api_key = userdata.get("OPENAI_API_KEY")
+            except Exception as exc:
+                raise RuntimeError("OPENAI_API_KEY must be available from Colab Secrets or the active Colab kernel environment; no local credential fallback is allowed.") from exc
+        if not api_key:
+            raise RuntimeError("Colab Secret OPENAI_API_KEY is missing or empty.")
+        from ragas.embeddings.base import embedding_factory
+
+        client = AsyncOpenAI(api_key=api_key, max_retries=2, timeout=120.0)
+        del api_key
+        llm = llm_factory(
+            JUDGE_MODEL,
+            client=client,
+            reasoning_effort=JUDGE_REASONING_EFFORT,
+            temperature=TEMPERATURE,
+            seed=SEED,
+            max_tokens=2048,
+        )
+        embeddings = embedding_factory("openai", model=EMBEDDING_MODEL, client=client)
+        api_key_source = "Google Colab Secrets OPENAI_API_KEY; value not serialized"
+        judge_api = "OpenAI Chat Completions through RAGAS Instructor adapter"
+    else:
+        raise ValueError(f"Unsupported FTR_RAGAS_JUDGE_BACKEND: {JUDGE_BACKEND}")
     metrics = {
         "faithfulness": Faithfulness(llm=llm),
         "answer_relevancy": AnswerRelevancy(llm=llm, embeddings=embeddings, strictness=3),
@@ -309,9 +325,13 @@ async def main_async() -> None:
         "run_id": RUN_ID,
         "ragas_version": actual_ragas_version,
         "judge_model": JUDGE_MODEL,
-        "judge_reasoning_effort": JUDGE_REASONING_EFFORT,
-        "judge_api": "OpenAI Chat Completions through RAGAS Instructor adapter",
+        "judge_reasoning_effort": JUDGE_REASONING_EFFORT if JUDGE_BACKEND == "openai" else "not_applicable",
+        "judge_model_digest": os.environ.get("FTR_RAGAS_JUDGE_DIGEST"),
+        "judge_model_quantization": "Q4_K_M" if JUDGE_BACKEND == "ollama" else None,
+        "judge_backend": JUDGE_BACKEND,
+        "judge_api": judge_api,
         "embedding_model": EMBEDDING_MODEL,
+        "embedding_backend": "local Hugging Face / sentence-transformers" if JUDGE_BACKEND == "ollama" else "OpenAI",
         "temperature": TEMPERATURE,
         "seed": SEED,
         "metrics": list(METRIC_NAMES),
@@ -319,7 +339,7 @@ async def main_async() -> None:
         "answer_relevancy_strictness": 3,
         "condition_labels_sent_to_judge": False,
         "source_contexts_kept_separate": True,
-        "api_key_source": "Google Colab Secrets OPENAI_API_KEY; value not serialized",
+        "api_key_source": api_key_source,
         "evaluation_scope": "development FTR-001 through FTR-075, A/B/C/E only",
         "human_evaluation_available": False,
         "input_summary": input_summary,
@@ -331,39 +351,40 @@ async def main_async() -> None:
         sample = next((row for row in prepared if row["input_status"] == "ready"), None)
         if sample is None:
             raise RuntimeError("Smoke run found no complete input record.")
-        kwargs = {
-            "user_input": sample["question"],
-            "response": sample["answer"],
-            "retrieved_contexts": sample["judge_contexts"],
+        scores: dict[str, float | None] = {}
+        metric_status: dict[str, str] = {}
+        metric_errors: dict[str, str] = {}
+        for metric_name in METRIC_NAMES:
+            kwargs = {"user_input": sample["question"], "response": sample["answer"]}
+            if metric_name == "faithfulness":
+                kwargs["retrieved_contexts"] = sample["judge_contexts"]
+            elif metric_name == "answer_correctness":
+                kwargs["reference"] = sample["reference_answer"]
+            try:
+                scores[metric_name] = await score_one(metrics[metric_name], kwargs)
+                metric_status[metric_name] = "success"
+            except Exception as exc:
+                scores[metric_name] = None
+                metric_status[metric_name] = "error"
+                metric_errors[metric_name] = redact_error(exc)
+        smoke_result = {
+            "run_id": RUN_ID,
+            "kind": "smoke_only_not_experiment_result",
+            "judge_backend": JUDGE_BACKEND,
+            "judge_model": JUDGE_MODEL,
+            "ragas_version": actual_ragas_version,
+            "question_id": sample["question_id"],
+            "metric_status": metric_status,
+            "scores": scores,
+            "metric_errors": metric_errors,
+            "status": "success" if all(value == "success" for value in metric_status.values()) else "error",
         }
-        try:
-            score = await score_one(metrics["faithfulness"], kwargs)
-            smoke_result = {
-                "run_id": RUN_ID,
-                "kind": "smoke_only_not_experiment_result",
-                "judge_model": JUDGE_MODEL,
-                "ragas_version": actual_ragas_version,
-                "metric": "faithfulness",
-                "question_id": sample["question_id"],
-                "status": "success",
-                "score": score,
-            }
-        except Exception as exc:
-            smoke_result = {
-                "run_id": RUN_ID,
-                "kind": "smoke_only_not_experiment_result",
-                "judge_model": JUDGE_MODEL,
-                "ragas_version": actual_ragas_version,
-                "metric": "faithfulness",
-                "question_id": sample["question_id"],
-                "status": "error",
-                "error": redact_error(exc),
-            }
+        if smoke_result["status"] != "success":
             (smoke_dir / "smoke_result.json").write_text(json.dumps(smoke_result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            print(json.dumps({"smoke_status": "error", "metric": "faithfulness", "error": smoke_result["error"]}, ensure_ascii=False), flush=True)
-            raise RuntimeError("RAGAS GPT-6 Luna smoke run failed; inspect the redacted smoke result.") from exc
+            print(json.dumps({"smoke_status": "error", "metric_status": metric_status, "metric_errors": metric_errors}, ensure_ascii=False), flush=True)
+            raise RuntimeError(f"RAGAS {JUDGE_MODEL} smoke run failed; inspect the redacted smoke result.")
         (smoke_dir / "smoke_result.json").write_text(json.dumps(smoke_result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(json.dumps({"smoke_status": "success", "metric": "faithfulness", "ragas_version": actual_ragas_version, "judge_model": JUDGE_MODEL, "result_path": str(smoke_dir / "smoke_result.json")}, ensure_ascii=False), flush=True)
+        print(json.dumps({"smoke_status": "success", "metric_status": metric_status, "ragas_version": actual_ragas_version, "judge_model": JUDGE_MODEL, "result_path": str(smoke_dir / "smoke_result.json")}, ensure_ascii=False), flush=True)
         return
 
     output_path = OUTPUT_DIR / "ragas_scores_dev075.jsonl"

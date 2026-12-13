@@ -1,0 +1,77 @@
+{
+  "run_id": "20261213T1630_colab_dev075_ragas_mistral_nemo_full002",
+  "status": "running_not_yet_validated",
+  "scope": {
+    "split": "development",
+    "question_ids": "FTR-001 through FTR-075 only",
+    "conditions": [
+      "A_static",
+      "B_iterative_one_evidence_only_rewrite",
+      "C_validated_memory",
+      "E_write_only_ablation"
+    ],
+    "expected_records": 300,
+    "generation_commit": "dafd614",
+    "generation_run_id": "20261212T1645_colab_dev075_generation_006_resume",
+    "runtime_metadata_mode": "all"
+  },
+  "judge": {
+    "backend": "Ollama local OpenAI-compatible API",
+    "model": "mistral-nemo:12b-instruct-2407-q4_K_M-ctx8192",
+    "base_model": "mistralai/Mistral-Nemo-Instruct-2407",
+    "parameter_count": "12.2B",
+    "quantization": "Q4_K_M",
+    "context_window": 8192,
+    "ollama_version": "0.40.22",
+    "ollama_model_digest": "850826fcd8e6649d59e722b25cc337c6d99161aaed6cc01f74ba4a28e73dfc47",
+    "license": "Apache-2.0",
+    "temperature": 0.0,
+    "seed": 20261212,
+    "max_tokens": 2048,
+    "api_key_required": false
+  },
+  "ragas": {
+    "version": "0.4.4",
+    "metrics": [
+      "faithfulness",
+      "answer_relevancy",
+      "answer_correctness"
+    ],
+    "answer_relevancy_strictness": 3,
+    "condition_names_hidden_from_metric_calls": true,
+    "canonical_and_derived_memory_contexts_kept_separate": true,
+    "repeatability": {
+      "question_count": 10,
+      "conditions_per_question": 4,
+      "seed": 20261212
+    },
+    "embedding_backend": "local Hugging Face sentence-transformers",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "sentence_transformers_version": "5.7.0"
+  },
+  "gold_scope": {
+    "strict_only_complete_questions": [
+      "FTR-009"
+    ],
+    "strict_plus_acceptable_complete_questions": [
+      "FTR-009"
+    ],
+    "n_per_gold_scope": 1,
+    "interpretation": "Report separately as descriptive only; insufficient for meaningful comparative or generalizable conclusions."
+  },
+  "paths": {
+    "colab_output": "/content/ftr-rag/runs/20261213T1630_colab_dev075_ragas_mistral_nemo_full002/ragas/",
+    "scores": "ragas_scores_dev075.jsonl",
+    "repeatability": "ragas_repeatability_subset.jsonl",
+    "summary": "ragas_completion_summary.json",
+    "config": "ragas_run_config.json",
+    "inputs": "ragas_inputs_dev075.jsonl"
+  },
+  "limitations": [
+    "Automated local-model judge scores are not human or expert adjudication.",
+    "GPT-6 Luna was unavailable through a callable API in this runtime and the OpenAI API project had exhausted credits.",
+    "Local embeddings and Mistral-NeMo scores are not directly comparable to GPT-6 Luna with OpenAI embeddings.",
+    "Citation accuracy, clinical safety, and abstention behavior are not measured by these RAGAS metrics.",
+    "The pilot contains development questions only and is exploratory; it is not independent validation or test evidence."
+  ]
+}
