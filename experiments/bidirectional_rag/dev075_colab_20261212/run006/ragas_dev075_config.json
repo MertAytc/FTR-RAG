@@ -32,6 +32,6 @@
     "required abstain behavior"
   ],
   "api_key_source": "Colab Secrets only; never log, serialize, or commit the value",
-  "publication_policy": "No raw answers, contexts, guidelines, API keys, or full text on GitHub",
+  "publication_policy": "The user explicitly authorized public GitHub publication of the dev075 generation/context records and expert-reference JSONL in last_version_main. These files include canonical and derived context text. No API key or full guideline PDF is included.",
   "generation_run_id": "20261212T1645_colab_dev075_generation_006_resume"
 }
