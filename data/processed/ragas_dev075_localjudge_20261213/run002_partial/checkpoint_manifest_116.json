@@ -1,0 +1,62 @@
+{
+  "run_id": "20261213T1630_colab_dev075_ragas_mistral_nemo_full002",
+  "snapshot_status": "partial_checkpoint_not_final",
+  "captured_at_local": "2026-12-13T18:12:23+03:00",
+  "completed_score_rows": 116,
+  "distinct_questions_started": 29,
+  "fully_paired_questions": [
+    "FTR-001",
+    "FTR-002",
+    "FTR-003",
+    "FTR-004",
+    "FTR-005",
+    "FTR-006",
+    "FTR-007",
+    "FTR-008",
+    "FTR-009",
+    "FTR-010",
+    "FTR-011",
+    "FTR-012",
+    "FTR-013",
+    "FTR-014",
+    "FTR-015",
+    "FTR-016",
+    "FTR-017",
+    "FTR-018",
+    "FTR-019",
+    "FTR-020",
+    "FTR-021",
+    "FTR-022",
+    "FTR-023",
+    "FTR-024",
+    "FTR-025",
+    "FTR-026",
+    "FTR-027",
+    "FTR-028",
+    "FTR-029"
+  ],
+  "condition_rows": {
+    "A_static": 29,
+    "B_iterative_one_evidence_only_rewrite": 29,
+    "C_validated_memory": 29,
+    "E_write_only_ablation": 29
+  },
+  "metric_status_counts": {
+    "faithfulness": {
+      "success": 116
+    },
+    "answer_relevancy": {
+      "success": 116
+    },
+    "answer_correctness": {
+      "success": 116
+    }
+  },
+  "score_file": "ragas_scores_dev075_checkpoint_116.jsonl",
+  "score_file_sha256": "89dfc98e34c01098c478e25eda242cd0c2ce5309da2984c1cc17a8b3ff8b6470",
+  "judge_model": "mistral-nemo:12b-instruct-2407-q4_K_M-ctx8192",
+  "ragas_version": "0.4.4",
+  "colab_session": "ftr-rag-dev075-mistralnemo",
+  "colab_session_id": "gpu-t4-s-ft-usw4a1-3nkpjvlimeg33",
+  "note": "Full Colab run remains active. This immutable snapshot must not be reported as a completed 75-question evaluation."
+}
