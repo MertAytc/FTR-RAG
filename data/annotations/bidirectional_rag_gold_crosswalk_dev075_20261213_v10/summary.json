@@ -1,0 +1,438 @@
+{
+  "created_utc": "2026-12-13T13:15:08.415538+00:00",
+  "scope": "FTR-001–FTR-075 development only",
+  "candidate_rows": 979,
+  "questions": 75,
+  "counts": {
+    "ACCEPTABLE": 72,
+    "PARTIAL": 460,
+    "EXCLUDED_FROM_GOLD": 334,
+    "STRICT_GOLD": 83,
+    "EXCLUDED_PRIOR": 3,
+    "EXCLUDED_MISSING_CANONICAL_CHUNK": 27
+  },
+  "positive_gold_rows": 615,
+  "questions_with_any_positive_gold": 71,
+  "questions_with_strict_or_acceptable": 63,
+  "full_passage_exact_rows": 45,
+  "gold_source": "FTR_RAG_100_Benchmark_Questions_GoldChunks_v3.json",
+  "candidate_source": "data\\annotations\\bidirectional_rag_gold_crosswalk_dev075_20261212_v8\\chunk_classification.csv",
+  "independent_expert_adjudication": false,
+  "method": "Preserve existing v3 STRICT/ACCEPTABLE/PARTIAL labels; add STRICT only for current canonical chunks containing the entire expert passage after conservative normalization; exclude all remaining candidates from the positive gold set rather than forcing an unsupported class.",
+  "limitations": [
+    "This is a question-chunk label set, not a full 140-component gold adjudication.",
+    "Prior v3 categories are inherited; this pass does not independently re-review every prior decision.",
+    "EXCLUDED_FROM_GOLD means no supported positive label was available in the reviewed artifacts; it does not establish irrelevance.",
+    "Do not claim all 75 questions are completely gold-mapped or use excluded candidates as verified negatives."
+  ],
+  "counts_by_question": {
+    "FTR-001": {
+      "ACCEPTABLE": 4,
+      "PARTIAL": 8,
+      "EXCLUDED_FROM_GOLD": 1,
+      "EXCLUDED_MISSING_CANONICAL_CHUNK": 7
+    },
+    "FTR-002": {
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 1,
+      "PARTIAL": 2,
+      "EXCLUDED_FROM_GOLD": 4
+    },
+    "FTR-003": {
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 3,
+      "PARTIAL": 13,
+      "EXCLUDED_FROM_GOLD": 1
+    },
+    "FTR-004": {
+      "STRICT_GOLD": 2,
+      "ACCEPTABLE": 3,
+      "PARTIAL": 6,
+      "EXCLUDED_FROM_GOLD": 1,
+      "EXCLUDED_MISSING_CANONICAL_CHUNK": 1
+    },
+    "FTR-005": {
+      "STRICT_GOLD": 2,
+      "ACCEPTABLE": 1,
+      "PARTIAL": 1,
+      "EXCLUDED_FROM_GOLD": 4
+    },
+    "FTR-006": {
+      "STRICT_GOLD": 2,
+      "PARTIAL": 5,
+      "EXCLUDED_FROM_GOLD": 1,
+      "EXCLUDED_MISSING_CANONICAL_CHUNK": 2
+    },
+    "FTR-007": {
+      "STRICT_GOLD": 2,
+      "ACCEPTABLE": 1,
+      "PARTIAL": 9,
+      "EXCLUDED_FROM_GOLD": 1
+    },
+    "FTR-008": {
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 6,
+      "PARTIAL": 18,
+      "EXCLUDED_FROM_GOLD": 1,
+      "EXCLUDED_MISSING_CANONICAL_CHUNK": 1
+    },
+    "FTR-009": {
+      "STRICT_GOLD": 1,
+      "PARTIAL": 1,
+      "EXCLUDED_FROM_GOLD": 6
+    },
+    "FTR-010": {
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 1,
+      "PARTIAL": 8,
+      "EXCLUDED_FROM_GOLD": 1,
+      "EXCLUDED_MISSING_CANONICAL_CHUNK": 1
+    },
+    "FTR-011": {
+      "STRICT_GOLD": 2,
+      "ACCEPTABLE": 1,
+      "PARTIAL": 3,
+      "EXCLUDED_FROM_GOLD": 2,
+      "EXCLUDED_MISSING_CANONICAL_CHUNK": 3
+    },
+    "FTR-012": {
+      "STRICT_GOLD": 1,
+      "PARTIAL": 1,
+      "EXCLUDED_FROM_GOLD": 6
+    },
+    "FTR-013": {
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 2,
+      "PARTIAL": 2,
+      "EXCLUDED_FROM_GOLD": 3
+    },
+    "FTR-014": {
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 1,
+      "PARTIAL": 12,
+      "EXCLUDED_FROM_GOLD": 1
+    },
+    "FTR-015": {
+      "STRICT_GOLD": 1,
+      "PARTIAL": 1,
+      "EXCLUDED_PRIOR": 1,
+      "EXCLUDED_FROM_GOLD": 5
+    },
+    "FTR-016": {
+      "STRICT_GOLD": 1,
+      "PARTIAL": 4,
+      "EXCLUDED_FROM_GOLD": 3
+    },
+    "FTR-017": {
+      "STRICT_GOLD": 1,
+      "PARTIAL": 5,
+      "EXCLUDED_FROM_GOLD": 2,
+      "EXCLUDED_MISSING_CANONICAL_CHUNK": 2
+    },
+    "FTR-018": {
+      "STRICT_GOLD": 2,
+      "ACCEPTABLE": 4,
+      "PARTIAL": 9,
+      "EXCLUDED_FROM_GOLD": 1
+    },
+    "FTR-019": {
+      "STRICT_GOLD": 1,
+      "PARTIAL": 2,
+      "EXCLUDED_FROM_GOLD": 5
+    },
+    "FTR-020": {
+      "PARTIAL": 1,
+      "EXCLUDED_PRIOR": 1,
+      "EXCLUDED_FROM_GOLD": 6
+    },
+    "FTR-021": {
+      "STRICT_GOLD": 1,
+      "PARTIAL": 4,
+      "EXCLUDED_FROM_GOLD": 3
+    },
+    "FTR-022": {
+      "STRICT_GOLD": 1,
+      "PARTIAL": 4,
+      "EXCLUDED_FROM_GOLD": 3
+    },
+    "FTR-023": {
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 1,
+      "PARTIAL": 6,
+      "EXCLUDED_FROM_GOLD": 1
+    },
+    "FTR-024": {
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 1,
+      "PARTIAL": 6,
+      "EXCLUDED_FROM_GOLD": 1
+    },
+    "FTR-025": {
+      "STRICT_GOLD": 2,
+      "PARTIAL": 3,
+      "EXCLUDED_FROM_GOLD": 3
+    },
+    "FTR-026": {
+      "STRICT_GOLD": 1,
+      "PARTIAL": 1,
+      "EXCLUDED_FROM_GOLD": 6
+    },
+    "FTR-027": {
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 4,
+      "PARTIAL": 14,
+      "EXCLUDED_FROM_GOLD": 1
+    },
+    "FTR-028": {
+      "STRICT_GOLD": 1,
+      "PARTIAL": 10,
+      "EXCLUDED_FROM_GOLD": 1
+    },
+    "FTR-029": {
+      "STRICT_GOLD": 2,
+      "PARTIAL": 8,
+      "EXCLUDED_FROM_GOLD": 1
+    },
+    "FTR-030": {
+      "STRICT_GOLD": 2,
+      "PARTIAL": 10,
+      "EXCLUDED_FROM_GOLD": 1,
+      "EXCLUDED_MISSING_CANONICAL_CHUNK": 1
+    },
+    "FTR-031": {
+      "STRICT_GOLD": 2,
+      "PARTIAL": 8,
+      "EXCLUDED_FROM_GOLD": 1
+    },
+    "FTR-032": {
+      "STRICT_GOLD": 1,
+      "PARTIAL": 12,
+      "EXCLUDED_FROM_GOLD": 1,
+      "EXCLUDED_MISSING_CANONICAL_CHUNK": 1
+    },
+    "FTR-033": {
+      "STRICT_GOLD": 1,
+      "PARTIAL": 17,
+      "EXCLUDED_FROM_GOLD": 1
+    },
+    "FTR-034": {
+      "PARTIAL": 5,
+      "EXCLUDED_FROM_GOLD": 3
+    },
+    "FTR-035": {
+      "PARTIAL": 1,
+      "EXCLUDED_FROM_GOLD": 7
+    },
+    "FTR-036": {
+      "PARTIAL": 1,
+      "EXCLUDED_FROM_GOLD": 7
+    },
+    "FTR-037": {
+      "PARTIAL": 15,
+      "EXCLUDED_FROM_GOLD": 1
+    },
+    "FTR-038": {
+      "PARTIAL": 2,
+      "EXCLUDED_FROM_GOLD": 6,
+      "EXCLUDED_MISSING_CANONICAL_CHUNK": 1
+    },
+    "FTR-039": {
+      "STRICT_GOLD": 1,
+      "PARTIAL": 8,
+      "EXCLUDED_FROM_GOLD": 1,
+      "EXCLUDED_MISSING_CANONICAL_CHUNK": 4
+    },
+    "FTR-040": {
+      "STRICT_GOLD": 1,
+      "PARTIAL": 8,
+      "EXCLUDED_FROM_GOLD": 1
+    },
+    "FTR-041": {
+      "STRICT_GOLD": 1,
+      "PARTIAL": 25,
+      "EXCLUDED_FROM_GOLD": 1
+    },
+    "FTR-042": {
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 1,
+      "PARTIAL": 5,
+      "EXCLUDED_FROM_GOLD": 1
+    },
+    "FTR-043": {
+      "STRICT_GOLD": 1,
+      "PARTIAL": 20,
+      "EXCLUDED_FROM_GOLD": 1
+    },
+    "FTR-044": {
+      "EXCLUDED_FROM_GOLD": 8
+    },
+    "FTR-045": {
+      "EXCLUDED_FROM_GOLD": 8
+    },
+    "FTR-046": {
+      "EXCLUDED_FROM_GOLD": 8
+    },
+    "FTR-047": {
+      "EXCLUDED_FROM_GOLD": 8
+    },
+    "FTR-048": {
+      "PARTIAL": 1,
+      "EXCLUDED_FROM_GOLD": 7
+    },
+    "FTR-049": {
+      "ACCEPTABLE": 3,
+      "PARTIAL": 13,
+      "EXCLUDED_FROM_GOLD": 1,
+      "EXCLUDED_MISSING_CANONICAL_CHUNK": 3
+    },
+    "FTR-050": {
+      "STRICT_GOLD": 1,
+      "PARTIAL": 4,
+      "EXCLUDED_FROM_GOLD": 3
+    },
+    "FTR-051": {
+      "STRICT_GOLD": 2,
+      "ACCEPTABLE": 1,
+      "EXCLUDED_FROM_GOLD": 3,
+      "PARTIAL": 8
+    },
+    "FTR-052": {
+      "STRICT_GOLD": 2,
+      "PARTIAL": 13,
+      "EXCLUDED_FROM_GOLD": 3
+    },
+    "FTR-053": {
+      "STRICT_GOLD": 3,
+      "EXCLUDED_FROM_GOLD": 6,
+      "ACCEPTABLE": 4,
+      "PARTIAL": 4
+    },
+    "FTR-054": {
+      "STRICT_GOLD": 4,
+      "EXCLUDED_FROM_GOLD": 6,
+      "ACCEPTABLE": 1,
+      "PARTIAL": 1
+    },
+    "FTR-055": {
+      "EXCLUDED_FROM_GOLD": 8,
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 1,
+      "PARTIAL": 3
+    },
+    "FTR-056": {
+      "STRICT_GOLD": 3,
+      "EXCLUDED_FROM_GOLD": 6,
+      "PARTIAL": 8
+    },
+    "FTR-057": {
+      "EXCLUDED_FROM_GOLD": 8,
+      "STRICT_GOLD": 2,
+      "ACCEPTABLE": 6,
+      "PARTIAL": 4
+    },
+    "FTR-058": {
+      "STRICT_GOLD": 1,
+      "EXCLUDED_FROM_GOLD": 7,
+      "PARTIAL": 1
+    },
+    "FTR-059": {
+      "EXCLUDED_FROM_GOLD": 8,
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 2,
+      "PARTIAL": 6
+    },
+    "FTR-060": {
+      "EXCLUDED_FROM_GOLD": 8,
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 1,
+      "PARTIAL": 9
+    },
+    "FTR-061": {
+      "EXCLUDED_FROM_GOLD": 8,
+      "STRICT_GOLD": 2,
+      "PARTIAL": 4
+    },
+    "FTR-062": {
+      "EXCLUDED_FROM_GOLD": 8,
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 1,
+      "PARTIAL": 6
+    },
+    "FTR-063": {
+      "EXCLUDED_FROM_GOLD": 8,
+      "PARTIAL": 1,
+      "EXCLUDED_PRIOR": 1
+    },
+    "FTR-064": {
+      "EXCLUDED_FROM_GOLD": 8,
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 5,
+      "PARTIAL": 11
+    },
+    "FTR-065": {
+      "EXCLUDED_FROM_GOLD": 8,
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 1,
+      "PARTIAL": 5
+    },
+    "FTR-066": {
+      "EXCLUDED_FROM_GOLD": 8,
+      "STRICT_GOLD": 2,
+      "PARTIAL": 1
+    },
+    "FTR-067": {
+      "EXCLUDED_FROM_GOLD": 8,
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 3,
+      "PARTIAL": 6
+    },
+    "FTR-068": {
+      "EXCLUDED_FROM_GOLD": 8,
+      "STRICT_GOLD": 1,
+      "PARTIAL": 16
+    },
+    "FTR-069": {
+      "EXCLUDED_FROM_GOLD": 8,
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 2,
+      "PARTIAL": 8
+    },
+    "FTR-070": {
+      "EXCLUDED_FROM_GOLD": 8,
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 2,
+      "PARTIAL": 4
+    },
+    "FTR-071": {
+      "EXCLUDED_FROM_GOLD": 8,
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 2,
+      "PARTIAL": 1
+    },
+    "FTR-072": {
+      "EXCLUDED_FROM_GOLD": 8,
+      "STRICT_GOLD": 1,
+      "PARTIAL": 8
+    },
+    "FTR-073": {
+      "EXCLUDED_FROM_GOLD": 8,
+      "STRICT_GOLD": 1,
+      "PARTIAL": 1
+    },
+    "FTR-074": {
+      "EXCLUDED_FROM_GOLD": 8,
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 1
+    },
+    "FTR-075": {
+      "EXCLUDED_FROM_GOLD": 8,
+      "STRICT_GOLD": 1,
+      "ACCEPTABLE": 1,
+      "PARTIAL": 9
+    }
+  },
+  "sha256": {
+    "candidate_csv": "0fb2842745f6599811da511887eb1d88262330ae5996d9e48927915e125353e0",
+    "goldchunks_v3": "7ba106ea22b376658e498210532d1cb14037fbcc750eafd82e207f73ba024c3b"
+  }
+}

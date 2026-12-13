@@ -1,0 +1,54 @@
+{
+  "crosswalk_version": "dev075_v10",
+  "created_utc": "2026-12-13T13:56:19.675250+00:00",
+  "scope": "FTR-001 through FTR-075, development split only",
+  "status": "assisted question-chunk classification; not new independent expert adjudication",
+  "classification_counts": {
+    "ACCEPTABLE": 72,
+    "PARTIAL": 460,
+    "EXCLUDED_FROM_GOLD": 334,
+    "STRICT_GOLD": 83,
+    "EXCLUDED_PRIOR": 3,
+    "EXCLUDED_MISSING_CANONICAL_CHUNK": 27
+  },
+  "positive_gold_rows": 615,
+  "questions_with_any_positive_gold": 71,
+  "source_artifacts": {
+    "candidate_crosswalk_v8": {
+      "path": "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261212_v8/chunk_classification.csv",
+      "sha256": "0fb2842745f6599811da511887eb1d88262330ae5996d9e48927915e125353e0"
+    },
+    "GoldChunks_v3": {
+      "path": "FTR_RAG_100_Benchmark_Questions_GoldChunks_v3.json",
+      "sha256": "7ba106ea22b376658e498210532d1cb14037fbcc750eafd82e207f73ba024c3b"
+    }
+  },
+  "generated_artifacts": {
+    "all_candidate_chunk_labels.csv": {
+      "path": "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261213_v10/all_candidate_chunk_labels.csv",
+      "sha256": "21cd6894ad0b0d27aa2e4b8578d5ab61baa14b800c591ecb685d64ade3db4f29"
+    },
+    "gold_chunk_labels.csv": {
+      "path": "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261213_v10/gold_chunk_labels.csv",
+      "sha256": "aaa27b34862d822f1d31a244da8a7ecb378047b9e5688bb51d0ca2b40f9d7c44"
+    },
+    "summary.json": {
+      "path": "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261213_v10/summary.json",
+      "sha256": "d40c453c819be8f2c88a4d454ef2ce657feac931347324839d6203aa9a55b205"
+    },
+    "README.md": {
+      "path": "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261213_v10/README.md",
+      "sha256": "6317e29364f03f2b0e0f206a495e2b251652b5ffb3966aad4816892ee9c37f16"
+    },
+    "apply_existing_gold_labels.py": {
+      "path": "data/annotations/bidirectional_rag_gold_crosswalk_dev075_20261213_v10/apply_existing_gold_labels.py",
+      "sha256": "16cd3ccde130f3e96e27270b04ffbe08a1b408796708a3b38bd7b2e4d4d1aeca"
+    }
+  },
+  "limitations": [
+    "Labels are question-chunk, not component-level expert consensus.",
+    "Do not treat EXCLUDED_FROM_GOLD as a verified negative.",
+    "27 legacy chunk IDs are absent from the selected current corpus.",
+    "Recall requires joining to matching Kev rankings and answerability strata."
+  ]
+}
