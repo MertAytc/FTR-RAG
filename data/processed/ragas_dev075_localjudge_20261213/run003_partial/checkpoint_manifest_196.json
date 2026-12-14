@@ -1,0 +1,80 @@
+{
+  "run_id": "20261214T1505_colab_dev075_ragas_mistral_nemo_resume003",
+  "resume_status": "partial_checkpoint_not_final",
+  "captured_at_local": "2026-12-14T16:45:50+03:00",
+  "completed_score_rows": 196,
+  "distinct_questions_started": 49,
+  "fully_paired_questions": [
+    "FTR-001",
+    "FTR-002",
+    "FTR-003",
+    "FTR-004",
+    "FTR-005",
+    "FTR-006",
+    "FTR-007",
+    "FTR-008",
+    "FTR-009",
+    "FTR-010",
+    "FTR-011",
+    "FTR-012",
+    "FTR-013",
+    "FTR-014",
+    "FTR-015",
+    "FTR-016",
+    "FTR-017",
+    "FTR-018",
+    "FTR-019",
+    "FTR-020",
+    "FTR-021",
+    "FTR-022",
+    "FTR-023",
+    "FTR-024",
+    "FTR-025",
+    "FTR-026",
+    "FTR-027",
+    "FTR-028",
+    "FTR-029",
+    "FTR-030",
+    "FTR-031",
+    "FTR-032",
+    "FTR-033",
+    "FTR-034",
+    "FTR-035",
+    "FTR-036",
+    "FTR-037",
+    "FTR-038",
+    "FTR-039",
+    "FTR-040",
+    "FTR-041",
+    "FTR-042",
+    "FTR-043",
+    "FTR-044",
+    "FTR-045",
+    "FTR-046",
+    "FTR-047",
+    "FTR-048",
+    "FTR-049"
+  ],
+  "condition_rows": {
+    "A_static": 49,
+    "B_iterative_one_evidence_only_rewrite": 49,
+    "C_validated_memory": 49,
+    "E_write_only_ablation": 49
+  },
+  "metric_status_counts": {
+    "faithfulness": {
+      "success": 196
+    },
+    "answer_relevancy": {
+      "success": 196
+    },
+    "answer_correctness": {
+      "success": 196
+    }
+  },
+  "score_file": "ragas_scores_dev075_checkpoint_196.jsonl",
+  "score_file_sha256": "eb5411f2b80ab1267ec2f6977a990e89e5e5b3250bd1ec5fa29d9094bf3b26e7",
+  "judge_model": "mistral-nemo:12b-instruct-2407-q4_K_M-ctx8192",
+  "ragas_version": "0.4.4",
+  "note": "Immutable partial RAGAS score checkpoint. Not a completed 75-question result; conditions and records continue in detached resume004."
+}
